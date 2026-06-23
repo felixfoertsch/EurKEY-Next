@@ -142,6 +142,149 @@ img {
 	color: #002266;
 }
 
+/* Intro (ELI5) */
+.intro {
+	background: linear-gradient(180deg, #f5f7fa 0%, #fff 100%);
+	padding: 3.5rem 0 3rem;
+	border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.intro h2 {
+	font-size: 1.9rem;
+	font-weight: 700;
+	margin-bottom: 1rem;
+	color: #1a1a2e;
+	text-align: center;
+}
+
+.intro-lede {
+	font-size: 1.05rem;
+	color: #1a1a2e;
+	margin-bottom: 1rem;
+	max-width: 700px;
+	margin-inline: auto;
+}
+
+.intro-elaborate {
+	color: #5a6178;
+	margin-bottom: 2rem;
+	max-width: 700px;
+	margin-inline: auto;
+}
+
+dfn#what-is-layout {
+	font-style: normal;
+	color: #003399;
+	border-bottom: 1px dotted #003399;
+	cursor: help;
+}
+
+.intro-examples {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 1.25rem;
+	margin-bottom: 1.5rem;
+	max-width: 720px;
+	margin-inline: auto;
+}
+
+.example-card {
+	background: #fff;
+	border: 1px solid rgba(0, 0, 0, 0.08);
+	border-radius: 10px;
+	padding: 1.25rem;
+}
+
+.example-card--solution {
+	background: #f0f7ff;
+	border-color: #003399;
+}
+
+.example-title {
+	font-weight: 700;
+	font-size: 0.8rem;
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+	color: #5a6178;
+	margin-bottom: 0.5rem;
+}
+
+.example-card--solution .example-title {
+	color: #003399;
+}
+
+.example-card p {
+	font-size: 0.88rem;
+	color: #1a1a2e;
+	line-height: 1.5;
+}
+
+.intro-faq {
+	max-width: 700px;
+	margin: 0.6rem auto 0;
+}
+
+.intro-faq summary {
+	font-size: 0.9rem;
+	font-weight: 600;
+	color: #003399;
+	cursor: pointer;
+	padding: 0.5rem 0;
+	list-style-position: inside;
+}
+
+.intro-faq summary::marker {
+	color: #003399;
+}
+
+.intro-faq p {
+	font-size: 0.88rem;
+	color: #5a6178;
+	padding: 0 0 0.5rem 1.25rem;
+	line-height: 1.55;
+}
+
+.intro-faq code {
+	background: #f0f4ff;
+	padding: 0.1rem 0.3rem;
+	border-radius: 3px;
+	font-size: 0.8rem;
+}
+
+/* Install method tabs */
+.install-method-tabs {
+	display: flex;
+	justify-content: center;
+	gap: 0.25rem;
+	background: #e0e4ed;
+	border-radius: 8px;
+	padding: 3px;
+	max-width: 240px;
+	margin: 0 auto 2.5rem;
+}
+
+.install-tab {
+	border: none;
+	background: transparent;
+	padding: 0.4rem 1.25rem;
+	border-radius: 6px;
+	font-size: 0.875rem;
+	font-weight: 600;
+	color: #5a6178;
+	cursor: pointer;
+	transition: all 0.15s;
+}
+
+.install-tab:hover {
+	color: #1a1a2e;
+}
+
+.install-tab.active {
+	background: #fff;
+	color: #1a1a2e;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
 /* Features */
 .features {
 	padding: 4rem 0;
@@ -639,6 +782,14 @@ img {
 @media (max-width: 768px) {
 	.feature-grid {
 		grid-template-columns: repeat(2, 1fr);
+	}
+
+.intro h2 {
+		font-size: 1.45rem;
+	}
+
+	.intro-examples {
+		grid-template-columns: 1fr;
 	}
 
 }

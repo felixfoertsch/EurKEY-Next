@@ -4,7 +4,7 @@
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<title>EurKEY Next — The European Keyboard Layout for macOS</title>
-	<meta name="description" content="The keyboard layout for Europeans, coders, and translators. Dead keys for diacritics, ISO and ANSI compatible, easy DMG install.">
+	<meta name="description" content="A macOS keyboard layout that lets you type accented characters (ä, é, ñ, č) and programmer symbols from a single US-style layout — for Europeans, coders, and translators. Install via Homebrew or DMG.">
 	<link rel="icon" type="image/svg+xml" href="img/icon.svg">
 	<link rel="stylesheet" href="style.css">
 </head>
@@ -48,6 +48,41 @@
 		</div>
 	</section>
 
+	<!-- ELI5 INTRO -->
+	<section class="intro" id="what-is-it">
+		<div class="container">
+			<h2>What is this, and what's it good for?</h2>
+			<p class="intro-lede">A <dfn id="what-is-layout" title="A map between physical keys and on-screen characters">keyboard layout</dfn> is a map that tells your Mac which character should appear on screen when you press a physical key. The same key can produce <code>y</code> on a US layout or <code>z</code> on a German layout — the layout, not the keycap, decides. EurKEY Next is one such map.</p>
+			<p class="intro-elaborate">Install it once, switch to it like any other input source, and your keys now produce accented characters (ä, é, ñ, č, …) and programmer symbols without reaching for a character palette.</p>
+			<div class="intro-examples">
+				<div class="example-card">
+					<div class="example-title">The problem</div>
+					<p>Without EurKEY you flip between three input sources — US, German, Spanish — and dig through a popup every time you need an <code>ä</code>, <code>é</code>, or <code>ñ</code>.</p>
+				</div>
+				<div class="example-card example-card--solution">
+					<div class="example-title">With EurKEY</div>
+					<p>Stay on one layout. Type <kbd>⌥</kbd><kbd>u</kbd> then <kbd>a</kbd> → <code>ä</code>. Write English code normally. Reach <kbd>⌥</kbd><kbd>n</kbd> <kbd>n</kbd> → <code>ñ</code>. English letters behave exactly like a US layout; accents live one keystroke away on the Option layer.</p>
+				</div>
+			</div>
+			<details class="intro-faq">
+				<summary>What is a "dead key"?</summary>
+				<p>A dead key produces nothing on its own — it waits for the next keystroke and combines with it. Type the dead key, release, type the base letter, and the combined character appears. For example <kbd>⌥</kbd><kbd>'</kbd> (acute) followed by <kbd>e</kbd> → <code>é</code>. Every macOS European layout works this way; EurKEY just makes the dead keys predictable and programmer-friendly.</p>
+			</details>
+			<details class="intro-faq">
+				<summary>Is EurKEY an app or a plugin?</summary>
+				<p>No. It is a standard macOS keyboard-layout bundle, installed the same way Apple's built-in layouts are. Once added, it shows up next to "U.S." in your input source list and works system-wide in every app.</p>
+			</details>
+			<details class="intro-faq">
+				<summary>Does it replace English?</summary>
+				<p>No. English letters behave exactly as on a US layout. The accent characters and special symbols sit on a separate Option layer — reach them by holding <kbd>⌥</kbd>. You never lose access to plain English.</p>
+			</details>
+			<details class="intro-faq">
+				<summary>What about the scripts in the repo?</summary>
+				<p>Those are for maintainers building and validating the bundle. End users never run them — install via <a href="#install">Homebrew or the DMG</a> and you're done.</p>
+			</details>
+		</div>
+	</section>
+
 	<!-- FEATURES -->
 	<section id="features" class="features">
 		<div class="container">
@@ -81,7 +116,43 @@
 	<section id="install" class="install">
 		<div class="container">
 			<h2>Installation</h2>
-			<div class="install-steps">
+			<div class="install-method-tabs">
+				<button class="install-tab active" data-method="brew">Homebrew</button>
+				<button class="install-tab" data-method="dmg">DMG</button>
+			</div>
+
+			<div class="install-steps" id="install-brew">
+				<div class="step">
+					<div class="step-number">1</div>
+					<div class="step-content">
+						<h3>Install</h3>
+						<p>Run <code>brew install eurkey-next</code> in your terminal.</p>
+					</div>
+				</div>
+				<div class="step">
+					<div class="step-number">2</div>
+					<div class="step-content">
+						<h3>Log out</h3>
+						<p>Log out and back in (or restart) so macOS picks up the new layout.</p>
+					</div>
+				</div>
+				<div class="step">
+					<div class="step-number">3</div>
+					<div class="step-content">
+						<h3>Add the layout</h3>
+						<p>Open <strong>System Settings → Keyboard → Input Sources</strong>. Click <strong>Edit…</strong>, then <strong>+</strong> to add a new input source. Search for "EurKEY Next" and select it.</p>
+					</div>
+				</div>
+				<div class="step">
+					<div class="step-number">4</div>
+					<div class="step-content">
+						<h3>Select it</h3>
+						<p>Click the input source icon in the menu bar and switch to EurKEY Next.</p>
+					</div>
+				</div>
+			</div>
+
+			<div class="install-steps" id="install-dmg" hidden>
 				<div class="step">
 					<div class="step-number">1</div>
 					<div class="step-content">
@@ -135,6 +206,18 @@
 	</footer>
 
 	<script src="keyboard.js"></script>
+<script>
+	document.querySelectorAll('.install-tab').forEach(function (tab) {
+		tab.addEventListener('click', function () {
+			document.querySelectorAll('.install-tab').forEach(function (t) { t.classList.remove('active'); });
+			tab.classList.add('active');
+			var brew = document.getElementById('install-brew');
+			var dmg = document.getElementById('install-dmg');
+			brew.hidden = tab.dataset.method !== 'brew';
+			dmg.hidden = tab.dataset.method !== 'dmg';
+		});
+	});
+</script>
 	<script data-goatcounter="https://eurkey-next.goatcounter.com/count"
 		async src="//gc.zgo.at/count.js"></script>
 </body>
