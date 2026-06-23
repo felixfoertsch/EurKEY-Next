@@ -2069,7 +2069,7 @@
 				"10": {
 					"code": 10,
 					"keyName": "§/`",
-					"output": "ẞ"
+					"output": "±"
 				},
 				"11": {
 					"code": 11,
@@ -2116,79 +2116,80 @@
 				"18": {
 					"code": 18,
 					"keyName": "1",
-					"action": "a14",
-					"output": "1"
+					"action": "a0",
+					"output": "!"
 				},
 				"19": {
 					"code": 19,
 					"keyName": "2",
-					"action": "a15",
-					"output": "2"
+					"action": "a29",
+					"output": "@"
 				},
 				"20": {
 					"code": 20,
 					"keyName": "3",
-					"action": "a16",
-					"output": "3"
+					"action": "a2",
+					"output": "#"
 				},
 				"21": {
 					"code": 21,
 					"keyName": "4",
-					"action": "a17",
-					"output": "4"
+					"action": "a3",
+					"output": "$"
 				},
 				"22": {
 					"code": 22,
 					"keyName": "6",
-					"action": "a19",
-					"output": "6"
+					"action": "a58",
+					"output": "^"
 				},
 				"23": {
 					"code": 23,
 					"keyName": "5",
-					"action": "a18",
-					"output": "5"
+					"action": "a4",
+					"output": "%"
 				},
 				"24": {
 					"code": 24,
 					"keyName": "=",
-					"action": "a27",
-					"output": "="
+					"action": "a10",
+					"output": "+"
 				},
 				"25": {
 					"code": 25,
 					"keyName": "9",
-					"action": "a23",
-					"output": "9"
+					"action": "a7",
+					"output": "("
 				},
 				"26": {
 					"code": 26,
 					"keyName": "7",
-					"action": "a21",
-					"output": "7"
+					"action": "a5",
+					"output": "&"
 				},
 				"27": {
 					"code": 27,
 					"keyName": "-",
-					"action": "a11",
-					"output": "-"
+					"action": "a59",
+					"output": "_"
 				},
 				"28": {
 					"code": 28,
 					"keyName": "8",
-					"action": "a22",
-					"output": "8"
+					"action": "a9",
+					"output": "*"
 				},
 				"29": {
 					"code": 29,
 					"keyName": "0",
-					"action": "a13",
-					"output": "0"
+					"action": "a8",
+					"output": ")"
 				},
 				"30": {
 					"code": 30,
 					"keyName": "]",
-					"output": "]"
+					"action": "a90",
+					"output": "}"
 				},
 				"31": {
 					"code": 31,
@@ -2205,7 +2206,8 @@
 				"33": {
 					"code": 33,
 					"keyName": "[",
-					"output": "["
+					"action": "a88",
+					"output": "{"
 				},
 				"34": {
 					"code": 34,
@@ -2239,7 +2241,8 @@
 				"39": {
 					"code": 39,
 					"keyName": "'",
-					"output": "'"
+					"action": "a1",
+					"output": "\""
 				},
 				"40": {
 					"code": 40,
@@ -2250,22 +2253,25 @@
 				"41": {
 					"code": 41,
 					"keyName": ";",
-					"output": ";"
+					"action": "a24",
+					"output": ":"
 				},
 				"42": {
 					"code": 42,
 					"keyName": "\\",
-					"output": "\\"
+					"action": "a89",
+					"output": "|"
 				},
 				"43": {
 					"code": 43,
 					"keyName": ",",
-					"output": ","
+					"action": "a26",
+					"output": "<"
 				},
 				"44": {
 					"code": 44,
 					"keyName": "/",
-					"output": "/"
+					"output": "?"
 				},
 				"45": {
 					"code": 45,
@@ -2282,7 +2288,8 @@
 				"47": {
 					"code": 47,
 					"keyName": ".",
-					"output": "."
+					"action": "a28",
+					"output": ">"
 				},
 				"48": {
 					"code": 48,
@@ -2298,7 +2305,8 @@
 				"50": {
 					"code": 50,
 					"keyName": "`",
-					"output": "`"
+					"action": "a91",
+					"output": "~"
 				},
 				"51": {
 					"code": 51,
@@ -2328,7 +2336,7 @@
 				"66": {
 					"code": 66,
 					"keyName": "code66",
-					"output": "\u001d"
+					"output": "*"
 				},
 				"67": {
 					"code": 67,
@@ -2343,7 +2351,7 @@
 				"70": {
 					"code": 70,
 					"keyName": "code70",
-					"output": "\u001c"
+					"output": "+"
 				},
 				"71": {
 					"code": 71,
@@ -2353,7 +2361,7 @@
 				"72": {
 					"code": 72,
 					"keyName": "code72",
-					"output": "\u001f"
+					"output": "="
 				},
 				"75": {
 					"code": 75,
@@ -2368,7 +2376,7 @@
 				"77": {
 					"code": 77,
 					"keyName": "code77",
-					"output": "\u001e"
+					"output": "/"
 				},
 				"78": {
 					"code": 78,
@@ -3738,17 +3746,18 @@
 				"0": {
 					"code": 0,
 					"keyName": "A",
+					"action": "a97",
 					"output": "Ä"
 				},
 				"1": {
 					"code": 1,
 					"keyName": "S",
-					"output": "ß"
+					"output": "ẞ"
 				},
 				"2": {
 					"code": 2,
 					"keyName": "D",
-					"output": "Ð"
+					"output": "Đ"
 				},
 				"3": {
 					"code": 3,
@@ -3788,7 +3797,7 @@
 				"10": {
 					"code": 10,
 					"keyName": "§/`",
-					"output": "ẞ"
+					"output": "±"
 				},
 				"11": {
 					"code": 11,
@@ -3809,6 +3818,7 @@
 				"14": {
 					"code": 14,
 					"keyName": "E",
+					"action": "a99",
 					"output": "Ë"
 				},
 				"15": {
@@ -3829,83 +3839,91 @@
 				"18": {
 					"code": 18,
 					"keyName": "1",
-					"output": "¡"
+					"output": "¹"
 				},
 				"19": {
 					"code": 19,
 					"keyName": "2",
-					"output": "ª"
+					"output": "²"
 				},
 				"20": {
 					"code": 20,
 					"keyName": "3",
-					"output": "º"
+					"output": "³"
 				},
 				"21": {
 					"code": 21,
 					"keyName": "4",
-					"output": "£"
+					"output": "¥"
 				},
 				"22": {
 					"code": 22,
 					"keyName": "6",
-					"action": "a58",
-					"output": "^"
+					"action": "a111",
+					"deadKey": "10"
 				},
 				"23": {
 					"code": 23,
 					"keyName": "5",
-					"output": "€"
+					"output": "¢"
 				},
 				"24": {
 					"code": 24,
 					"keyName": "=",
-					"output": "×"
+					"output": "÷"
 				},
 				"25": {
 					"code": 25,
 					"keyName": "9",
-					"output": "“"
+					"output": "‘"
 				},
 				"26": {
 					"code": 26,
 					"keyName": "7",
-					"action": "a112",
-					"deadKey": "5"
+					"action": "a95",
+					"deadKey": "2"
+				},
+				"27": {
+					"code": 27,
+					"keyName": "-",
+					"output": "✗"
 				},
 				"28": {
 					"code": 28,
 					"keyName": "8",
-					"output": "„"
+					"output": "‚"
 				},
 				"29": {
 					"code": 29,
 					"keyName": "0",
-					"output": "”"
+					"output": "’"
 				},
 				"30": {
 					"code": 30,
 					"keyName": "]",
-					"output": "»"
+					"output": "›"
 				},
 				"31": {
 					"code": 31,
 					"keyName": "O",
+					"action": "a101",
 					"output": "Ö"
 				},
 				"32": {
 					"code": 32,
 					"keyName": "U",
+					"action": "a103",
 					"output": "Ü"
 				},
 				"33": {
 					"code": 33,
 					"keyName": "[",
-					"output": "«"
+					"output": "‹"
 				},
 				"34": {
 					"code": 34,
 					"keyName": "I",
+					"action": "a100",
 					"output": "Ï"
 				},
 				"35": {
@@ -3932,8 +3950,8 @@
 				"39": {
 					"code": 39,
 					"keyName": "'",
-					"action": "a96",
-					"deadKey": "9"
+					"action": "a93",
+					"deadKey": "8"
 				},
 				"40": {
 					"code": 40,
@@ -3943,13 +3961,12 @@
 				"41": {
 					"code": 41,
 					"keyName": ";",
-					"action": "a93",
-					"deadKey": "8"
+					"output": "·"
 				},
 				"42": {
 					"code": 42,
 					"keyName": "\\",
-					"output": "¬"
+					"output": "¦"
 				},
 				"43": {
 					"code": 43,
@@ -3959,7 +3976,7 @@
 				"44": {
 					"code": 44,
 					"keyName": "/",
-					"output": "¿"
+					"output": "…"
 				},
 				"45": {
 					"code": 45,
@@ -3969,8 +3986,8 @@
 				"46": {
 					"code": 46,
 					"keyName": "M",
-					"action": "a113",
-					"deadKey": "6"
+					"action": "a114",
+					"deadKey": "1"
 				},
 				"47": {
 					"code": 47,
@@ -3990,8 +4007,8 @@
 				"50": {
 					"code": 50,
 					"keyName": "`",
-					"action": "a60",
-					"deadKey": "3"
+					"action": "a92",
+					"deadKey": "11"
 				},
 				"51": {
 					"code": 51,
@@ -4016,12 +4033,12 @@
 				"65": {
 					"code": 65,
 					"keyName": "KP.",
-					"output": ","
+					"output": "."
 				},
 				"66": {
 					"code": 66,
 					"keyName": "code66",
-					"output": "\u001d"
+					"output": "*"
 				},
 				"67": {
 					"code": 67,
@@ -4036,7 +4053,7 @@
 				"70": {
 					"code": 70,
 					"keyName": "code70",
-					"output": "\u001c"
+					"output": "+"
 				},
 				"71": {
 					"code": 71,
@@ -4046,7 +4063,7 @@
 				"72": {
 					"code": 72,
 					"keyName": "code72",
-					"output": "\u001f"
+					"output": "="
 				},
 				"75": {
 					"code": 75,
@@ -4061,7 +4078,7 @@
 				"77": {
 					"code": 77,
 					"keyName": "code77",
-					"output": "\u001e"
+					"output": "/"
 				},
 				"78": {
 					"code": 78,
@@ -4406,7 +4423,7 @@
 				"22": {
 					"code": 22,
 					"keyName": "6",
-					"output": "ẞ"
+					"output": "§"
 				},
 				"23": {
 					"code": 23,
