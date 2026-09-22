@@ -1,0 +1,13 @@
+[project]
+name = "EurKEY Next"
+description = "Modifiziertes EurKEY-Tastaturlayout für macOS — für Europäer, Coder und Übersetzer. Bündelt mehrere Varianten."
+status = "aktiv"
+priority = "mittel"
+location = "~/Developer/EurKEY-macOS"
+
+[dates]
+created = "2013-07-03"
+last_activity = "2026-03-22"
+
+[notes]
+next_steps = "Layout-Varianten pflegen, Kompatibilität mit neuen macOS-Versionen sicherstellen"
