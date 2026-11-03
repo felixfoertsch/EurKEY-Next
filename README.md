@@ -85,7 +85,7 @@ EurKEY Next works with both ISO and ANSI keyboards. It targets the physical Engl
 The repo includes build and validation scripts for maintainers — end users do **not** need to run them. They build the bundle, generate the DMG, and verify layouts against the v1.3 spec.
 
 ```bash
-python3 scripts/validate_layouts.py     # validate all layouts
+bash scripts/validate-layouts.sh       # validate all layouts (builds the bundle first if missing)
 bash scripts/build-bundle.sh           # build the bundle (validates + generates Info.plist)
 bash scripts/build-dmg.sh              # create a DMG installer
 python3 scripts/parse_keylayout.py "EurKEY-Next.bundle/Contents/Resources/EurKEY v1.3.keylayout" --summary
