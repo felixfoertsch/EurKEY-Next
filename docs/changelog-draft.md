@@ -1,8 +1,6 @@
----
-name: EurKEY Next release changelog draft
-description: Changelog content removed from README, to be used for the next release notes
-type: project
----
+# EurKEY Next changelog draft
+
+Content removed from the README, for the next release notes.
 
 ### EurKEY Next
 
