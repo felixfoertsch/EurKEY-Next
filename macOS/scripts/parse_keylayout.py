@@ -6,7 +6,7 @@ Shift+Option, Caps+Option, Command+Option) and resolves dead key states to
 their composed outputs.
 
 Usage:
-	python3 scripts/parse_keylayout.py <file.keylayout> [--output file.json]
+	python3 macOS/scripts/parse_keylayout.py <file.keylayout> [--output file.json]
 
 Output JSON structure:
 {

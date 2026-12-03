@@ -4,14 +4,14 @@ on:
   push:
     branches: [main]
     paths:
-      - 'EurKEY-Next.bundle/**'
-      - 'scripts/**'
-      - 'spec/**'
+      - 'macOS/**'
+      - 'fonts/**'
+      - '.github/workflows/build.yml'
   pull_request:
     paths:
-      - 'EurKEY-Next.bundle/**'
-      - 'scripts/**'
-      - 'spec/**'
+      - 'macOS/**'
+      - 'fonts/**'
+      - '.github/workflows/build.yml'
 
 jobs:
   build:
@@ -29,16 +29,17 @@ jobs:
         run: pip install fpdf2
 
       - name: build bundle
-        run: bash scripts/build-bundle.sh
+        run: bash macOS/scripts/build-bundle.sh
 
       - name: validate layouts
-        run: python3 scripts/validate_layouts.py
+        run: python3 macOS/scripts/validate_layouts.py
 
       - name: create DMG
-        run: bash scripts/build-dmg.sh
+        run: bash macOS/scripts/build-dmg.sh
 
       - name: upload DMG
         uses: actions/upload-artifact@v4
         with:
           name: EurKEY-Next-DMG
-          path: build/*.dmg
+          path: macOS/build/*.dmg
+

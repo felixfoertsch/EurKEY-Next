@@ -6,10 +6,13 @@ on:
     branches: [main]
     paths:
       - 'eurkey-macos.eu/**'
-      - 'src/keylayouts/**'
+      - 'macOS/src/keylayouts/**'
       - 'fonts/**'
-      - 'scripts/generate_layout_pdf.py'
-      - 'scripts/parse_keylayout.py'
+      - 'macOS/scripts/generate_layout_pdf.py'
+      - 'macOS/scripts/parse_keylayout.py'
+      - 'macOS/scripts/validate_layouts.py'
+      - 'macOS/scripts/build-site.sh'
+      - 'macOS/spec/**'
 
 permissions:
   contents: read
@@ -31,22 +34,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Generate layout PDFs
+      # The same build as the private preview in .gitea/workflows/edge.yml
+      - name: Build the website
         run: |
-          pip install fpdf2
-          python3 scripts/generate_layout_pdf.py -o eurkey-macos.eu/pdf/
-      - name: Generate layout JSON
-        run: |
-          mkdir -p eurkey-macos.eu/data
-          python3 scripts/parse_keylayout.py "src/keylayouts/EurKEY Next.keylayout" \
-            -o "eurkey-macos.eu/data/eurkey-next.json"
-          for ver in v1.2 v1.3 v1.4; do
-            python3 scripts/parse_keylayout.py "src/keylayouts/EurKEY ${ver}.keylayout" \
-              -o "eurkey-macos.eu/data/eurkey-${ver}.json"
-          done
+          pip install fpdf2==2.9.0
+          bash macOS/scripts/build-site.sh _site
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: eurkey-macos.eu
+          path: _site
       - id: deployment
         uses: actions/deploy-pages@v4

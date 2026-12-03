@@ -3,7 +3,7 @@ name = "EurKEY Next"
 description = "Modifiziertes EurKEY-Tastaturlayout für macOS — für Europäer, Coder und Übersetzer. Bündelt mehrere Varianten."
 status = "aktiv"
 priority = "mittel"
-location = "~/Developer/EurKEY-macOS"
+location = "~/Developer/EurKEY-Next"
 
 [dates]
 created = "2013-07-03"

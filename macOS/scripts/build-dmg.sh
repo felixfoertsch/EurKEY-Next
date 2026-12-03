@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# Create a .dmg installer for EurKEY-macOS keyboard layouts.
+# Create a .dmg installer for EurKEY Next keyboard layouts.
 #
 # The DMG contains the keyboard layout bundle, layout PDFs, and a symlink
 # to /Library/Keyboard Layouts/ for drag-and-drop installation.
 #
 # Auto-builds the bundle and PDFs if missing.
 #
-# Usage: bash scripts/build-dmg.sh [--version YYYY.MM.DD]
+# Usage: bash macOS/scripts/build-dmg.sh [--version YYYY.MM.DD]
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"

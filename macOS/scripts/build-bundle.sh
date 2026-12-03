@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Build and validate the EurKEY-macOS keyboard layout bundle.
+# Build and validate the EurKEY Next keyboard layout bundle.
 #
 # Regenerates Info.plist with correct KLInfo entries for all layout versions,
 # sets the bundle version, and validates the bundle structure.
 #
-# Usage: bash scripts/build-bundle.sh [--version YYYY.MM.DD]
+# Usage: bash macOS/scripts/build-bundle.sh [--version YYYY.MM.DD]
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"

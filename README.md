@@ -8,13 +8,13 @@ A macOS keyboard layout for Europeans, coders, and translators. This repo contai
 
 You stay on **one** layout to write in English, German, French, Spanish, Czech, and most other European languages. English letters behave exactly as on a US layout; accents and special characters live on the Option layer, one keystroke away.
 
-**Example.** Your MacBook has a US-international (ISO) keyboard. You code in English, email in German, and chat in Spanish. Without EurKEY you flip between three input sources and dig through a popup for `ä`. With EurKEY you stay put: type `⌥u` then `a` → `ä`, write English code normally, reach `ñ` with `⌥n` `n`. No input-source switching, no character palette.
+**Example.** Your MacBook has a US-international (ISO) keyboard. You code in English, email in German, and chat in Spanish. Without EurKEY you flip between three input sources and dig through a popup for `ä`. With EurKEY you stay put: type `⌥a` → `ä`, write English code normally, reach `ñ` with `⌥n`. No input-source switching, no character palette.
 
 EurKEY Next is **not** an app or a keymap plugin. It is a standard macOS keyboard-layout bundle, installed the same way Apple's built-in layouts are. Once added, it shows up next to "U.S." in your input source list and works system-wide.
 
 ## What is a "dead key"?
 
-A dead key is a key that produces nothing on its own — it waits for the next keystroke and combines with it. Type the dead key, release, then type the base letter; the combined character appears. For example, `⌥u` (acute-acute dead key) followed by `a` produces `ä`. This is how every macOS European layout has worked for decades; EurKEY just makes the dead keys predictable and programmer-friendly.
+A dead key is a key that produces nothing on its own — it waits for the next keystroke and combines with it. Type the dead key, release, then type the base letter; the combined character appears. For example, `⌥⇧'` (umlaut dead key) followed by `a` produces `ä`. This is how every macOS European layout has worked for decades; EurKEY just makes the dead keys predictable and programmer-friendly.
 
 ## Installation
 
@@ -28,15 +28,15 @@ Then log out and back in (or restart), open **System Settings → Keyboard → I
 
 ### From DMG
 
-1. Download the latest `EurKEY-Next-YYYY.MM.DD.dmg` from [Releases](https://github.com/felixfoertsch/EurKEY-macOS/releases).
+1. Download the latest `EurKEY-Next-YYYY.MM.DD.dmg` from [Releases](https://github.com/felixfoertsch/EurKEY-Next/releases).
 2. Open the DMG and drag `EurKEY-Next.bundle` to the **Install Here (Keyboard Layouts)** folder.
 3. Log out and back in (or restart).
 4. **System Settings → Keyboard → Input Sources → +** → select EurKEY Next.
 
 ### Manual
 
-1. Download or clone this repo.
-2. Copy `EurKEY-Next.bundle` to `/Library/Keyboard Layouts/` (system-wide) or `~/Library/Keyboard Layouts/` (user-only).
+1. Clone this repo and run `bash macOS/scripts/build-bundle.sh`.
+2. Copy `macOS/build/EurKEY-Next.bundle` to `/Library/Keyboard Layouts/` (system-wide) or `~/Library/Keyboard Layouts/` (user-only).
 3. Log out and back in.
 4. **System Settings → Keyboard → Input Sources → +** → select EurKEY Next.
 
@@ -54,18 +54,18 @@ The bundle ships 4 layout versions:
 | Version         | Description                                                                                                                                            |
 | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | **EurKEY Next** | Every key configured exactly as printed on the MacBook keyboard. Removes left/right modifier key distinction. Monochrome template icon. |
-| **v1.4**        | v1.3 with swapped super/subscript numbers: `⌥m` `1`…`0` → subscript (₁…₀), `⌥m` `⇧1`…`⇧0` → superscript (¹…⁰). |
-| **v1.3**        | Official EurKEY spec implementation. |
-| **v1.2**        | Legacy version based on [Leonardo Schenkel's port](https://github.com/lbschenkel/EurKEY-Mac). Predates the v1.3 spec (no `⌥\` dead key, § instead of ẞ on `⌥⇧S`). |
+| **v1.4**        | The EurKEY 1.3 beta layout with swapped super/subscript numbers: `⌥m` `1`…`0` → subscript (₁…₀), `⌥m` `⇧1`…`⇧0` → superscript (¹…⁰). |
+| **v1.3 rc1**    | Follows the official EurKEY 1.3 rc1 (2026-09-05), plus extra letters from the macOS port (such as ĉ, ĩ, ǽ). The rc1 characters for the extra ISO key are left out, because that key holds `` ` `` and ~ on Mac ISO keyboards. |
+| **v1.2**        | Legacy version based on [Leonardo Schenkel's port](https://github.com/lbschenkel/EurKEY-Mac). Predates EurKEY 1.3 (no `⌥\` dead key, § instead of ẞ on `⌥⇧S`). |
 
-EurKEY Next works with both ISO and ANSI keyboards. It targets the physical English International keyboard on European MacBooks (ISO) but is fully compatible with US ANSI keyboards. The ISO key between left Shift and Z (`§`/`±`) does not exist on ANSI — these characters are reachable via the `⌥\` dead key: `⌥\` `s` → §, `⌥\` `S` → ±. Tested on the current tenkeyless MacBook keyboard (MacBook Air 2024); numpad keys are not guaranteed.
+EurKEY Next works with both ISO and ANSI keyboards. It targets the physical English International keyboard on European MacBooks (ISO) but is fully compatible with US ANSI keyboards. The ISO `§`/`±` key left of `1` does not exist on ANSI — these characters are reachable via the `⌥\` dead key: `⌥\` `s` → §, `⌥\` `S` → ±. Tested on the current tenkeyless MacBook keyboard (MacBook Air 2024); numpad keys are not guaranteed.
 
 ## Dead key compositions (EurKEY Next)
 
 | Key combination | Dead key symbol |
 | --------------- | --------------- |
-| `⌥`` ` ``       | `` ` ``         |
-| `⌥⇧`` ` ``      | ~               |
+| `` ⌥` ``        | `` ` ``         |
+| `` ⌥⇧` ``       | ~               |
 | `⌥'`            | ´               |
 | `⌥⇧'`           | ¨               |
 | `⌥6`            | ^               |
@@ -73,7 +73,7 @@ EurKEY Next works with both ISO and ANSI keyboards. It targets the physical Engl
 | `⌥7`            | ˚               |
 | `⌥⇧7`           | ¯               |
 | `⌥m`            | α               |
-| `⌥⇧m`           | 𝕄               |
+| `⌥⇧m`           | ∏               |
 | `⌥\`            | ¬               |
 
 ## Known issues
@@ -82,16 +82,18 @@ EurKEY Next works with both ISO and ANSI keyboards. It targets the physical Engl
 
 ## Development
 
-The repo includes build and validation scripts for maintainers — end users do **not** need to run them. They build the bundle, generate the DMG, and verify layouts against the v1.3 spec.
+Each platform has its own folder: `macOS/` holds the layouts, icons, scripts, and specs. Fonts, the official layout PDFs (`spec/`), docs, and the website are shared.
+
+The repo includes build and validation scripts for maintainers — end users installing via Homebrew or DMG do **not** need to run them. They build the bundle, generate the DMG, and verify layouts against the committed specs.
 
 ```bash
-bash scripts/validate-layouts.sh       # validate all layouts (builds the bundle first if missing)
-bash scripts/build-bundle.sh           # build the bundle (validates + generates Info.plist)
-bash scripts/build-dmg.sh              # create a DMG installer
-python3 scripts/parse_keylayout.py "EurKEY-Next.bundle/Contents/Resources/EurKEY v1.3.keylayout" --summary
+bash macOS/scripts/validate-layouts.sh       # validate all layouts in macOS/src against macOS/spec
+bash macOS/scripts/build-bundle.sh           # build the bundle (validates + generates Info.plist)
+bash macOS/scripts/build-dmg.sh              # create a DMG installer
+python3 macOS/scripts/parse_keylayout.py "macOS/src/keylayouts/EurKEY v1.3.keylayout" --summary
 ```
 
-Ukelele's GUI checkbox for template icons does not save correctly — the `TISIconIsTemplate` flag must be set manually in `Info.plist` (`<key>TISIconIsTemplate</key><true/>`). `scripts/build-bundle.sh` generates `Info.plist` with this flag set for all layout versions.
+Ukelele's GUI checkbox for template icons does not save correctly — the `TISIconIsTemplate` flag must be set manually in `Info.plist` (`<key>TISIconIsTemplate</key><true/>`). `macOS/scripts/build-bundle.sh` generates `Info.plist` with this flag set for all layout versions.
 
 ## Attribution
 
@@ -99,5 +101,6 @@ The original EurKEY layout is by [Steffen Brüntjen](https://eurkey.steffen.brue
 
 ## License
 
-- The EurKEY Layout is licensed under [GPLv3](http://www.gnu.org/licenses/gpl-3.0.html). See: [eurkey.steffen.bruentjen.eu/license.html](https://eurkey.steffen.bruentjen.eu/license.html).
-- The EU flag icon is from [Iconspedia](http://www.iconspedia.com/pack/european-flags-1631/), created by [Alpak](http://alpak.deviantart.com/) and licensed under [CC BY-NC-ND 3.0](http://creativecommons.org/licenses/by-nc-nd/3.0).
+- The EurKEY Layout is licensed under [GPLv3](LICENSE). See: [eurkey.steffen.bruentjen.eu/license.html](https://eurkey.steffen.bruentjen.eu/license.html).
+- The layout icons are drawn for this project and licensed under [GPLv3](LICENSE).
+- The Iosevka font, used to generate the PDFs, has its own [license](fonts/iosevka/LICENSE.md).

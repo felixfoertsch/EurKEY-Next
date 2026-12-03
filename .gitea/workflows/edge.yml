@@ -1,0 +1,141 @@
+name: Edge
+
+# Gitea reads this directory instead of .github/workflows, so the website and
+# release jobs only run on GitHub. Every push is tested; pushes to main are also
+# published as a private edge release.
+on:
+  push:
+
+permissions:
+  code: read
+  releases: none
+
+concurrency:
+  group: edge-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: linux-builder
+    container: gitea/runner-images@sha256:0e62e56b382ebf485bff1e51a05cbe27c708545a2e91425467fd31eb3e249521
+    timeout-minutes: 30
+    outputs:
+      tag: ${{ steps.name.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Install build dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          # the central Ubuntu servers time out at times; packages are signed either way
+          sed -i -E 's#http://(archive|security)\.ubuntu\.com#http://de.archive.ubuntu.com#' \
+            /etc/apt/sources.list /etc/apt/sources.list.d/*.sources 2> /dev/null || true
+          apt_options=(-o Acquire::http::Timeout=15 -o Acquire::Retries=2)
+          apt-get "${apt_options[@]}" update
+          apt-get "${apt_options[@]}" install -y --no-install-recommends python3
+
+      - name: Validate layouts
+        run: python3 macOS/scripts/validate_layouts.py
+
+      - name: Name the build
+        id: name
+        shell: bash
+        run: |
+          set -euo pipefail
+          tag="v$(date -u +%Y.%m.%d).$GITHUB_RUN_ID"
+          printf 'tag=%s\n' "$tag" >> "$GITHUB_OUTPUT"
+          printf 'VERSION=%s\n' "${tag#v}" >> "$GITHUB_ENV"
+
+      - name: Build macOS bundle
+        run: bash macOS/scripts/build-bundle.sh --version "$VERSION"
+
+      - name: Test the publisher
+        run: python3 .gitea/test_publish_edge.py
+
+      - name: Collect packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir dist
+          tar -czf dist/eurkey-next-macos.tar.gz -C macOS/build EurKEY-Next.bundle
+
+      - uses: https://github.com/ChristopherHX/gitea-upload-artifact@81f940d004763f986ba3582c007fd842dd5cb0d7
+        with:
+          name: packages
+          path: dist/
+          if-no-files-found: error
+          retention-days: 7
+
+  site:
+    # Private preview of eurkey-macos.eu, built as GitHub Pages builds it. Host and key are in the
+    # account's Gitea Actions secret DEV_PAGES, so no private address is in this file.
+    if: github.ref == 'refs/heads/main'
+    runs-on: linux-builder
+    container: gitea/runner-images@sha256:0e62e56b382ebf485bff1e51a05cbe27c708545a2e91425467fd31eb3e249521
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Install site tools
+        shell: bash
+        run: |
+          set -euo pipefail
+          sed -i -E 's#http://(archive|security)\.ubuntu\.com#http://de.archive.ubuntu.com#' \
+            /etc/apt/sources.list /etc/apt/sources.list.d/*.sources 2> /dev/null || true
+          apt-get -o Acquire::http::Timeout=15 -o Acquire::Retries=2 update
+          apt-get -o Acquire::http::Timeout=15 -o Acquire::Retries=2 install -y --no-install-recommends \
+            python3 python3-venv rsync openssh-client
+          python3 -m venv /tmp/venv
+          /tmp/venv/bin/pip install --quiet fpdf2==2.9.0
+
+      - name: Build the website
+        run: PATH="/tmp/venv/bin:$PATH" bash macOS/scripts/build-site.sh /tmp/site
+
+      - name: Deploy the preview
+        # DEV_PAGES holds lines "host …", "port …", "known_host …" and the private key.
+        env:
+          DEV_PAGES: ${{ secrets.DEV_PAGES }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          field() { printf '%s\n' "$DEV_PAGES" | sed -n "s/^$1 //p" | head -n 1; }
+          host="$(field host)" port="$(field port)"
+          [[ "$host" =~ ^[A-Za-z0-9.-]+$ && "$port" =~ ^[0-9]+$ ]] || { echo "DEV_PAGES lacks host or port" >&2; exit 1; }
+          install -d -m 700 ~/.ssh
+          install -m 600 /dev/null ~/.ssh/dev-pages
+          printf '%s\n' "$DEV_PAGES" | sed -n '/^-----BEGIN OPENSSH PRIVATE KEY-----$/,/^-----END OPENSSH PRIVATE KEY-----$/p' > ~/.ssh/dev-pages
+          field known_host > ~/.ssh/known_hosts
+          [[ -s ~/.ssh/dev-pages && -s ~/.ssh/known_hosts ]] || { echo "DEV_PAGES lacks the key or known_host" >&2; exit 1; }
+          rsync -rlt --delete --delay-updates --chmod=D755,F644 \
+            -e "ssh -i $HOME/.ssh/dev-pages -p $port -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$HOME/.ssh/known_hosts" \
+            /tmp/site/ "deploy@$host:eurkey-macos.eu/"
+
+  publish:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: linux-builder
+    container: gitea/runner-images@sha256:0e62e56b382ebf485bff1e51a05cbe27c708545a2e91425467fd31eb3e249521
+    timeout-minutes: 10
+    permissions:
+      code: read
+      releases: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: https://github.com/ChristopherHX/gitea-download-artifact@75635f32b4c1c41c4b3d64e8f85210112ed4c9c7
+        with:
+          name: packages
+          path: dist
+
+      - name: Publish edge release
+        env:
+          RELEASE_TAG: ${{ needs.build.outputs.tag }}
+          RELEASE_TOKEN: ${{ github.token }}
+        run: python3 .gitea/publish_edge.py dist

@@ -7,9 +7,9 @@ Option+Shift layers on each key, plus dead key composition tables.
 Requires: fpdf2 (pip install fpdf2)
 
 Usage:
-	python3 scripts/generate_layout_pdf.py                  # all versions
-	python3 scripts/generate_layout_pdf.py -v v1.3          # specific version
-	python3 scripts/generate_layout_pdf.py -o docs/          # custom output dir
+	python3 macOS/scripts/generate_layout_pdf.py                  # all versions
+	python3 macOS/scripts/generate_layout_pdf.py -v v1.3          # specific version
+	python3 macOS/scripts/generate_layout_pdf.py -o docs/          # custom output dir
 """
 
 import argparse
@@ -97,7 +97,7 @@ C_DEAD_BG = (255, 238, 204)
 C_MOD_BG = (225, 225, 230)
 
 # Font paths (relative to project root)
-FONT_DIR = Path(__file__).parent.parent / "fonts" / "iosevka"
+FONT_DIR = Path(__file__).parent.parent.parent / "fonts" / "iosevka"
 FONT_REGULAR = FONT_DIR / "IosevkaFixed-Regular.ttf"
 FONT_BOLD = FONT_DIR / "IosevkaFixed-Bold.ttf"
 
@@ -310,6 +310,8 @@ class LayoutPDF(FPDF):
 		"¬": "The Navigators",
 		"©": "The Navigators",
 		" ": "The Mathematicians",
+		"∏": "The Mathematicians",
+		"=": "The Mathematicians",
 	}
 
 	def _find_dead_key_trigger(self, data, state_name):
@@ -395,7 +397,7 @@ class LayoutPDF(FPDF):
 					x += width * KU
 
 	def _draw_dead_composition_key(self, x, y, w, h, key_code, data, char_to_composed):
-		"""Draw a key showing dead key compositions for base and shift layers."""
+		"""Draw a key showing dead key compositions for all four layers."""
 		code_str = str(key_code)
 		km_base = data["keyMaps"].get(MOD_BASE, {}).get("keys", {})
 		km_shift = data["keyMaps"].get(MOD_SHIFT, {}).get("keys", {})
@@ -406,8 +408,14 @@ class LayoutPDF(FPDF):
 		base_composed = char_to_composed.get(base_char, "")
 		shift_composed = char_to_composed.get(shift_char, "")
 
+		# Option layers (e.g. ä → ą); without a composition they stay blank
+		option_composed = {}
+		for mod_idx in (MOD_OPTION, MOD_OPTION_SHIFT):
+			char = data["keyMaps"].get(mod_idx, {}).get("keys", {}).get(code_str, {}).get("output", "")
+			option_composed[mod_idx] = char_to_composed.get(char, "")
+
 		# background — highlight if any composition exists
-		has_comp = bool(base_composed or shift_composed)
+		has_comp = bool(base_composed or shift_composed or any(option_composed.values()))
 		bg = C_DEAD_BG if has_comp else C_KEY_BG
 		self.set_fill_color(*bg)
 		self.set_draw_color(*C_KEY_BORDER)
@@ -438,12 +446,22 @@ class LayoutPDF(FPDF):
 			self.set_xy(x + pad, y + pad)
 			self.cell(w / 2 - pad, 5.5, safe_char(shift_char))
 
+		self._font(11)
+		if option_composed[MOD_OPTION]:
+			self._color((170, 0, 0))
+			self.set_xy(x + w / 2, mid_y - 0.5)
+			self.cell(w / 2 - pad, h / 2, safe_char(option_composed[MOD_OPTION]), align="R")
+		if option_composed[MOD_OPTION_SHIFT]:
+			self._color((120, 0, 120))
+			self.set_xy(x + w / 2, y + pad)
+			self.cell(w / 2 - pad, 5.5, safe_char(option_composed[MOD_OPTION_SHIFT]), align="R")
+
 
 def generate_pdf(version, output_dir):
 	"""Generate a PDF for the given layout version."""
 	src_dir = Path(__file__).parent.parent / "src" / "keylayouts"
 	keylayout = src_dir / f"EurKEY {version}.keylayout"
-	display_name = f"EurKEY {version}"
+	display_name = "EurKEY v1.3 rc1" if version == "v1.3" else f"EurKEY {version}"
 	pdf_name = f"eurkey-{version.lower()}-layout.pdf"
 
 	if not keylayout.exists():
@@ -474,7 +492,7 @@ def main():
 	default_output = str(Path(__file__).parent.parent / "build")
 	parser.add_argument(
 		"--output", "-o", default=default_output,
-		help="Output directory (default: build/)",
+		help="Output directory (default: macOS/build/)",
 	)
 	args = parser.parse_args()
 

@@ -14,7 +14,12 @@ Content removed from the README, for the next release notes.
 - Fix Greek dead key terminator (Ω → α) to match official EurKEY spec.
 - Fix modifier key order to Apple canonical: Option+Shift (not Shift+Option).
 - Remove duplicate compositions: § from Navigators, ± from ⌥⇧§, ± from Mathematicians on -, terminator duplicates on 5.
-- Change Mathematicians (⌥⇧m) dead key terminator from invisible space to 𝕄.
+- Change Mathematicians (⌥⇧m) dead key terminator from invisible space to ∏, which macOS, Linux, and Windows can all show as the dead key.
+
+#### v1.3 rc1
+
+- Adopt the official EurKEY 1.3 rc1: ≠ and ≈ on ⌥= and ⌥⇧=, reworked math dead key, superscripts on ⌥6 and subscripts on ⌥⇧6 instead of ⌥m, new Hungarian, Romanian, Turkish, and Latvian letters, a dead key pressed twice gives its character once.
+- Remove ⌥\ with C, P, R, S; ⌥\ Space gives ¬ instead of ©.
 
 #### Website
 

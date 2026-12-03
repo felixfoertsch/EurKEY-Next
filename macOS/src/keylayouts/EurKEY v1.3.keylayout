@@ -85,15 +85,15 @@
             <key code="39" action="&#x0027;"/>
             <key code="40" action="k"/>
             <key code="41" action=";"/>
-            <key code="42" output="\"/>
+            <key code="42" action="\"/>
             <key code="43" output=","/>
-            <key code="44" output="/"/>
+            <key code="44" action="/"/>
             <key code="45" action="n"/>
             <key code="46" action="m"/>
             <key code="47" action="."/>
             <key code="48" output="&#x0009;"/>
             <key code="49" action="space"/>
-            <key code="50" output="`"/>
+            <key code="50" action="`_"/>
             <key code="51" output="&#x0008;"/>
             <key code="52" output="&#x0003;"/>
             <key code="53" output="&#x001B;"/>
@@ -380,11 +380,11 @@
         </keyMap>
         <keyMap index="3">
             <key code="0" action="ä"/>
-            <key code="1" output="ß"/>
-            <key code="2" output="đ"/>
+            <key code="1" action="ß"/>
+            <key code="2" action="đ"/>
             <key code="3" output="è"/>
             <key code="4" output="ù"/>
-            <key code="5" output="é"/>
+            <key code="5" action="é"/>
             <key code="6" output="à"/>
             <key code="7" output="á"/>
             <key code="8" output="ç"/>
@@ -403,7 +403,7 @@
             <key code="21" output="£"/>
             <key code="22" action="6 option"/>
             <key code="23" output="€"/>
-            <key code="24" output="×"/>
+            <key code="24" output="≠"/>
             <key code="25" output="“"/>
             <key code="26" action="˚"/>
             <key code="27" action="© 1"/>
@@ -492,11 +492,11 @@
         </keyMap>
         <keyMap index="4">
             <key code="0" action="Ä"/>
-            <key code="1" output="ẞ"/>
-            <key code="2" output="Đ"/>
+            <key code="1" action="ẞ"/>
+            <key code="2" action="Đ"/>
             <key code="3" output="È"/>
             <key code="4" output="Ù"/>
-            <key code="5" output="É"/>
+            <key code="5" action="É"/>
             <key code="6" output="À"/>
             <key code="7" output="Á"/>
             <key code="8" output="Ç"/>
@@ -515,7 +515,7 @@
             <key code="21" output="¥"/>
             <key code="22" action="ˇ"/>
             <key code="23" output="¢"/>
-            <key code="24" output="÷"/>
+            <key code="24" output="≈"/>
             <key code="25" output="‘"/>
             <key code="26" action="¯"/>
             <key code="27" output="✗"/>
@@ -533,14 +533,14 @@
             <key code="39" action="¨"/>
             <key code="40" output="Ĳ"/>
             <key code="41" output="·"/>
-            <key code="42" output="¦"/>
+            <key code="42" action="¦"/>
             <key code="43" output="Ò"/>
             <key code="44" output="…"/>
             <key code="45" output="Ñ"/>
             <key code="46" action="√"/>
             <key code="47" output="Ó"/>
             <key code="48" output="&#x0009;"/>
-            <key code="49" output=" "/>
+            <key code="49" output="&#x202F;"/>
             <key code="50" action="~ option"/>
             <key code="51" output="&#x0008;"/>
             <key code="52" output="&#x0003;"/>
@@ -604,11 +604,11 @@
         </keyMap>
         <keyMap index="5">
             <key code="0" action="Ä"/>
-            <key code="1" output="ẞ"/>
-            <key code="2" output="Đ"/>
+            <key code="1" action="ẞ"/>
+            <key code="2" action="Đ"/>
             <key code="3" output="È"/>
             <key code="4" output="Ù"/>
-            <key code="5" output="É"/>
+            <key code="5" action="É"/>
             <key code="6" output="À"/>
             <key code="7" output="Á"/>
             <key code="8" output="Ç"/>
@@ -627,7 +627,7 @@
             <key code="21" output="¥"/>
             <key code="22" action="ˇ"/>
             <key code="23" output="¢"/>
-            <key code="24" output="÷"/>
+            <key code="24" output="≈"/>
             <key code="25" output="‘"/>
             <key code="26" action="¯"/>
             <key code="27" output="✗"/>
@@ -645,14 +645,14 @@
             <key code="39" action="¨"/>
             <key code="40" output="Ĳ"/>
             <key code="41" output="·"/>
-            <key code="42" output="¦"/>
+            <key code="42" action="¦"/>
             <key code="43" output="Ò"/>
             <key code="44" output="…"/>
             <key code="45" output="Ñ"/>
             <key code="46" action="√"/>
             <key code="47" output="Ó"/>
             <key code="48" output="&#x0009;"/>
-            <key code="49" output=" "/>
+            <key code="49" output="&#x202F;"/>
             <key code="50" action="~ option"/>
             <key code="51" output="&#x0008;"/>
             <key code="52" output="&#x0003;"/>
@@ -962,7 +962,7 @@
             <key code="28" output="("/>
             <key code="29" output="0"/>
             <key code="30" output="{"/>
-            <key code="33" output="`"/>
+            <key code="33" action="`_"/>
             <key code="39" output="*"/>
             <key code="41" output="+"/>
             <key code="42" output="}"/>
@@ -985,7 +985,7 @@
             <key code="104" action="space"/>
         </keyMap>
         <keyMap index="3" baseMapSet="16c" baseIndex="3">
-            <key code="93" output="\"/>
+            <key code="93" action="\"/>
             <key code="94" action="`"/>
             <key code="95" output=","/>
             <key code="102" action="space"/>
@@ -993,14 +993,14 @@
         </keyMap>
         <keyMap index="4" baseMapSet="16c" baseIndex="4">
             <key code="93" output="|"/>
-            <key code="94" output="`"/>
+            <key code="94" action="`_"/>
             <key code="95" output=","/>
             <key code="102" action="space"/>
             <key code="104" action="space"/>
         </keyMap>
         <keyMap index="5" baseMapSet="16c" baseIndex="5">
-            <key code="93" output="\"/>
-            <key code="94" output="`"/>
+            <key code="93" action="\"/>
+            <key code="94" action="`_"/>
             <key code="95" output=","/>
             <key code="102" action="space"/>
             <key code="104" action="space"/>
@@ -1023,136 +1023,144 @@
     <actions>
         <action id="!">
             <when state="none" output="!"/>
-            <when state="dead: α" output="₁"/>
             <when state="dead: √" output="≠"/>
         </action>
         <action id="&#x0022;">
             <when state="none" output="&#x0022;"/>
-            <when state="dead: α" output="₊"/>
             <when state="dead: √" output="″"/>
         </action>
         <action id="#">
             <when state="none" output="#"/>
             <when state="dead: ˇ" output="Ǯ"/>
-            <when state="dead: α" output="₃"/>
         </action>
         <action id="$">
             <when state="none" output="$"/>
-            <when state="dead: α" output="₄"/>
         </action>
         <action id="%">
             <when state="none" output="%"/>
-            <when state="dead: α" output="₅"/>
             <when state="dead: √" output="‰"/>
         </action>
         <action id="&#x0026;">
             <when state="none" output="&#x0026;"/>
-            <when state="dead: α" output="₇"/>
             <when state="dead: √" output="∧"/>
         </action>
         <action id="&#x0027;">
             <when state="none" output="&#x0027;"/>
-            <when state="dead: α" output="₌"/>
             <when state="dead: √" output="′"/>
         </action>
         <action id="(">
             <when state="none" output="("/>
-            <when state="dead: α" output="₉"/>
+            <when state="dead: ^" output="⁽"/>
+            <when state="dead: ˇ" output="₍"/>
+            <when state="dead: √" output="⊂"/>
         </action>
         <action id=")">
             <when state="none" output=")"/>
-            <when state="dead: α" output="₀"/>
+            <when state="dead: ^" output="⁾"/>
+            <when state="dead: ˇ" output="₎"/>
+            <when state="dead: √" output="⊃"/>
         </action>
         <action id="*">
             <when state="none" output="*"/>
-            <when state="dead: α" output="₈"/>
-            <when state="dead: √" output="⊗"/>
+            <when state="dead: √" output="×"/>
         </action>
         <action id="+">
             <when state="none" output="+"/>
+            <when state="dead: ^" output="⁺"/>
+            <when state="dead: ˇ" output="₊"/>
             <when state="dead: ¬" output="⇔"/>
-            <when state="dead: α" output="⁺"/>
-            <when state="dead: √" output="⊕"/>
+            <when state="dead: √" output="±"/>
         </action>
         <action id="-">
             <when state="none" output="-"/>
-            <when state="dead: α" output="⁻"/>
-            <when state="dead: √" output="±"/>
+            <when state="dead: ^" output="⁻"/>
+            <when state="dead: ˇ" output="₋"/>
+            <when state="dead: √" output="−"/>
         </action>
         <action id=".">
             <when state="none" output="."/>
-            <when state="dead: √" output="⋅"/>
+            <when state="dead: √" output="∙"/>
         </action>
         <action id="0">
             <when state="none" output="0"/>
-            <when state="dead: α" output="⁰"/>
+            <when state="dead: ^" output="⁰"/>
+            <when state="dead: ˇ" output="₀"/>
+            <when state="dead: √" output="⊙"/>
         </action>
         <action id="1">
             <when state="none" output="1"/>
-            <when state="dead: ¬" output="№"/>
+            <when state="dead: ^" output="¹"/>
+            <when state="dead: ˇ" output="₁"/>
             <when state="dead: ¯" output="‐"/>
-            <when state="dead: α" output="¹"/>
+            <when state="dead: ¬" output="№"/>
+            <when state="dead: √" output="¬"/>
         </action>
         <action id="2">
             <when state="none" output="2"/>
-            <when state="dead: ¬" output="½"/>
+            <when state="dead: ^" output="²"/>
+            <when state="dead: ˇ" output="₂"/>
             <when state="dead: ¯" output="–"/>
-            <when state="dead: α" output="²"/>
+            <when state="dead: ¬" output="½"/>
+            <when state="dead: √" output="⊗"/>
         </action>
         <action id="3">
             <when state="none" output="3"/>
-            <when state="dead: ¬" output="⅓"/>
+            <when state="dead: ^" output="³"/>
+            <when state="dead: ˇ" output="₃"/>
             <when state="dead: ¯" output="—"/>
-            <when state="dead: ˇ" output="ǯ"/>
-            <when state="dead: α" output="³"/>
+            <when state="dead: ¬" output="⅓"/>
             <when state="dead: √" output="∛"/>
         </action>
         <action id="4">
             <when state="none" output="4"/>
+            <when state="dead: ^" output="⁴"/>
+            <when state="dead: ˇ" output="₄"/>
             <when state="dead: ¬" output="¼"/>
-            <when state="dead: α" output="⁴"/>
             <when state="dead: √" output="∜"/>
         </action>
         <action id="5">
             <when state="none" output="5"/>
-            <when state="dead: ¬" output="⅔"/>
             <when state="dead: ¯" output="¯"/>
             <when state="dead: ´" output="´"/>
-            <when state="dead: ˇ" output="ˇ"/>
             <when state="dead: ˚" output="˚"/>
-            <when state="dead: α" output="⁵"/>
+            <when state="dead: ^" output="⁵"/>
+            <when state="dead: ˇ" output="₅"/>
+            <when state="dead: ¬" output="⅔"/>
         </action>
         <action id="6">
             <when state="none" output="6"/>
+            <when state="dead: ^" output="⁶"/>
+            <when state="dead: ˇ" output="₆"/>
             <when state="dead: ¬" output="¾"/>
-            <when state="dead: α" output="⁶"/>
         </action>
         <action id="6 option">
             <when state="none" next="dead: ^"/>
+            <when state="dead: ^" output="^"/>
         </action>
         <action id="7">
             <when state="none" output="7"/>
-            <when state="dead: α" output="⁷"/>
+            <when state="dead: ^" output="⁷"/>
+            <when state="dead: ˇ" output="₇"/>
             <when state="dead: √" output="∡"/>
         </action>
         <action id="8">
             <when state="none" output="8"/>
-            <when state="dead: α" output="⁸"/>
+            <when state="dead: ^" output="⁸"/>
+            <when state="dead: ˇ" output="₈"/>
             <when state="dead: √" output="∠"/>
         </action>
         <action id="9">
             <when state="none" output="9"/>
-            <when state="dead: α" output="⁹"/>
+            <when state="dead: ^" output="⁹"/>
+            <when state="dead: ˇ" output="₉"/>
             <when state="dead: √" output="∟"/>
         </action>
         <action id=":">
             <when state="none" output=":"/>
-            <when state="dead: √" output="∴"/>
+            <when state="dead: √" output="≝"/>
         </action>
         <action id=";">
             <when state="none" output=";"/>
-            <when state="dead: α" output="₋"/>
-            <when state="dead: √" output="∵"/>
         </action>
         <action id="&#x003C;">
             <when state="none" output="&#x003C;"/>
@@ -1160,9 +1168,10 @@
         </action>
         <action id="=">
             <when state="none" output="="/>
+            <when state="dead: ^" output="⁼"/>
+            <when state="dead: ˇ" output="₌"/>
             <when state="dead: ¬" output="↔"/>
-            <when state="dead: α" output="⁼"/>
-            <when state="dead: √" output="≝"/>
+            <when state="dead: √" output="≡"/>
         </action>
         <action id="&#x003E;">
             <when state="none" output="&#x003E;"/>
@@ -1170,61 +1179,58 @@
         </action>
         <action id="@">
             <when state="none" output="@"/>
-            <when state="dead: α" output="₂"/>
+            <when state="dead: √" output="⊕"/>
         </action>
         <action id="A">
             <when state="none" output="A"/>
             <when state="dead: ^" output="Â"/>
-            <when state="dead: `" output="À"/>
-            <when state="dead: ~" output="Ã"/>
-            <when state="dead: ¨" output="Ä"/>
-            <when state="dead: ¯" output="Ā"/>
-            <when state="dead: ´" output="Á"/>
             <when state="dead: ˇ" output="Ǎ"/>
             <when state="dead: ˚" output="Å"/>
+            <when state="dead: ¯" output="Ā"/>
+            <when state="dead: ´" output="Á"/>
+            <when state="dead: ¨" output="Ä"/>
+            <when state="dead: `" output="À"/>
+            <when state="dead: ~" output="Ã"/>
             <when state="dead: α" output="Α"/>
-            <when state="dead: √" output="∀"/>
         </action>
         <action id="B">
             <when state="none" output="B"/>
             <when state="dead: ¯" output="Ƀ"/>
             <when state="dead: ´" output="Ɓ"/>
             <when state="dead: α" output="Β"/>
-            <when state="dead: √" output="⊇"/>
         </action>
         <action id="C">
             <when state="none" output="C"/>
             <when state="dead: ^" output="Ĉ"/>
-            <when state="dead: ¬" output="©"/>
-            <when state="dead: ´" output="Ć"/>
             <when state="dead: ˇ" output="Č"/>
             <when state="dead: ˚" output="Ċ"/>
+            <when state="dead: ´" output="Ć"/>
+            <when state="dead: `" output="Ç"/>
             <when state="dead: α" output="Χ"/>
             <when state="dead: √" output="ℂ"/>
         </action>
         <action id="D">
             <when state="none" output="D"/>
-            <when state="dead: ¯" output="Đ"/>
             <when state="dead: ˇ" output="Ď"/>
+            <when state="dead: ¯" output="Đ"/>
             <when state="dead: α" output="Δ"/>
             <when state="dead: √" output="∇"/>
         </action>
         <action id="E">
             <when state="none" output="E"/>
+            <when state="dead: ˚" output="Ė"/>
             <when state="dead: ^" output="Ê"/>
-            <when state="dead: `" output="È"/>
-            <when state="dead: ¨" output="Ë"/>
+            <when state="dead: ˇ" output="Ě"/>
             <when state="dead: ¯" output="Ē"/>
             <when state="dead: ´" output="É"/>
-            <when state="dead: ˇ" output="Ě"/>
-            <when state="dead: ˚" output="Ė"/>
+            <when state="dead: ¨" output="Ë"/>
+            <when state="dead: `" output="È"/>
             <when state="dead: α" output="Ε"/>
-            <when state="dead: √" output="∃"/>
+            <when state="dead: √" output="∉"/>
         </action>
         <action id="F">
             <when state="none" output="F"/>
             <when state="dead: α" output="Φ"/>
-            <when state="dead: √" output="∎"/>
         </action>
         <action id="G">
             <when state="none" output="G"/>
@@ -1233,31 +1239,31 @@
             <when state="dead: ´" output="Ǵ"/>
             <when state="dead: ˇ" output="Ǧ"/>
             <when state="dead: ˚" output="Ġ"/>
+            <when state="dead: `" output="Ģ"/>
             <when state="dead: α" output="Γ"/>
-            <when state="dead: √" output="⊃"/>
         </action>
         <action id="H">
             <when state="none" output="H"/>
             <when state="dead: ^" output="Ĥ"/>
+            <when state="dead: ˇ" output="Ȟ"/>
+            <when state="dead: ¯" output="Ħ"/>
             <when state="dead: ¨" output="Ḧ"/>
             <when state="dead: ¬" output="⇐"/>
-            <when state="dead: ¯" output="Ħ"/>
-            <when state="dead: ˇ" output="Ȟ"/>
             <when state="dead: α" output="Θ"/>
-            <when state="dead: √" output="⊅"/>
         </action>
         <action id="I">
             <when state="none" output="I"/>
-            <when state="dead: ^" output="Î"/>
-            <when state="dead: `" output="Ì"/>
             <when state="dead: ~" output="Ĩ"/>
-            <when state="dead: ¨" output="Ï"/>
-            <when state="dead: ¬" output="⇗"/>
-            <when state="dead: ¯" output="Ī"/>
-            <when state="dead: ´" output="Í"/>
+            <when state="dead: ^" output="Î"/>
             <when state="dead: ˇ" output="Ǐ"/>
             <when state="dead: ˚" output="İ"/>
+            <when state="dead: ¯" output="Ī"/>
+            <when state="dead: ´" output="Í"/>
+            <when state="dead: ¨" output="Ï"/>
+            <when state="dead: `" output="Ì"/>
+            <when state="dead: ¬" output="⇗"/>
             <when state="dead: α" output="Η"/>
+            <when state="dead: √" output="∫"/>
         </action>
         <action id="J">
             <when state="none" output="J"/>
@@ -1267,55 +1273,55 @@
         </action>
         <action id="K">
             <when state="none" output="K"/>
-            <when state="dead: ¬" output="⇑"/>
             <when state="dead: ´" output="Ḱ"/>
             <when state="dead: ˇ" output="Ǩ"/>
+            <when state="dead: `" output="Ķ"/>
+            <when state="dead: ¬" output="⇑"/>
             <when state="dead: α" output="Κ"/>
-            <when state="dead: √" output="∌"/>
         </action>
         <action id="L">
             <when state="none" output="L"/>
-            <when state="dead: ¬" output="⇒"/>
+            <when state="dead: ˇ" output="Ľ"/>
             <when state="dead: ¯" output="Ḻ"/>
             <when state="dead: ´" output="Ł"/>
-            <when state="dead: ˇ" output="Ľ"/>
+            <when state="dead: `" output="Ļ"/>
+            <when state="dead: ¬" output="⇒"/>
             <when state="dead: α" output="Λ"/>
             <when state="dead: √" output="∦"/>
         </action>
         <action id="M">
             <when state="none" output="M"/>
-            <when state="dead: ¬" output="⇘"/>
             <when state="dead: ´" output="Ḿ"/>
+            <when state="dead: ¬" output="⇘"/>
             <when state="dead: α" output="Μ"/>
-            <when state="dead: √" output="∉"/>
         </action>
         <action id="N">
             <when state="none" output="N"/>
+            <when state="dead: ˇ" output="Ň"/>
+            <when state="dead: ´" output="Ń"/>
+            <when state="dead: `" output="Ņ"/>
             <when state="dead: ~" output="Ñ"/>
             <when state="dead: ¬" output="⇙"/>
-            <when state="dead: ´" output="Ń"/>
-            <when state="dead: ˇ" output="Ň"/>
             <when state="dead: α" output="Ν"/>
             <when state="dead: √" output="ℕ"/>
         </action>
         <action id="O">
             <when state="none" output="O"/>
             <when state="dead: ^" output="Ô"/>
-            <when state="dead: `" output="Ò"/>
-            <when state="dead: ~" output="Õ"/>
-            <when state="dead: ¨" output="Ö"/>
+            <when state="dead: ˇ" output="Ǒ"/>
             <when state="dead: ¯" output="Ō"/>
             <when state="dead: ´" output="Ó"/>
-            <when state="dead: ˇ" output="Ǒ"/>
+            <when state="dead: ¨" output="Ö"/>
+            <when state="dead: `" output="Ò"/>
+            <when state="dead: ~" output="Õ"/>
             <when state="dead: α" output="Ο"/>
-            <when state="dead: √" output="∅"/>
+            <when state="dead: √" output="∘"/>
         </action>
         <action id="P">
             <when state="none" output="P"/>
-            <when state="dead: ¬" output="℗"/>
             <when state="dead: ´" output="Ṕ"/>
             <when state="dead: α" output="Π"/>
-            <when state="dead: √" output="ℙ"/>
+            <when state="dead: √" output="℘"/>
         </action>
         <action id="Q">
             <when state="none" output="Q"/>
@@ -1324,41 +1330,40 @@
         </action>
         <action id="R">
             <when state="none" output="R"/>
-            <when state="dead: ¬" output="®"/>
-            <when state="dead: ´" output="Ŕ"/>
             <when state="dead: ˇ" output="Ř"/>
+            <when state="dead: ´" output="Ŕ"/>
             <when state="dead: α" output="Ρ"/>
             <when state="dead: √" output="ℝ"/>
         </action>
         <action id="S">
             <when state="none" output="S"/>
             <when state="dead: ^" output="Ŝ"/>
-            <when state="dead: ¬" output="℠"/>
-            <when state="dead: ´" output="Ś"/>
             <when state="dead: ˇ" output="Š"/>
+            <when state="dead: ´" output="Ś"/>
+            <when state="dead: `" output="Ș"/>
             <when state="dead: α" output="Σ"/>
-            <when state="dead: √" output="∫"/>
         </action>
         <action id="T">
             <when state="none" output="T"/>
-            <when state="dead: ¬" output="℠"/>
-            <when state="dead: ¯" output="Ŧ"/>
             <when state="dead: ˇ" output="Ť"/>
+            <when state="dead: ¯" output="Ŧ"/>
+            <when state="dead: `" output="Ț"/>
+            <when state="dead: ¬" output="℠"/>
             <when state="dead: α" output="Τ"/>
+            <when state="dead: √" output="⊥"/>
         </action>
         <action id="U">
             <when state="none" output="U"/>
-            <when state="dead: ^" output="Û"/>
-            <when state="dead: `" output="Ù"/>
             <when state="dead: ~" output="Ũ"/>
-            <when state="dead: ¨" output="Ü"/>
-            <when state="dead: ¬" output="⇖"/>
-            <when state="dead: ¯" output="Ū"/>
-            <when state="dead: ´" output="Ú"/>
+            <when state="dead: ^" output="Û"/>
             <when state="dead: ˇ" output="Ǔ"/>
             <when state="dead: ˚" output="Ů"/>
+            <when state="dead: ¯" output="Ū"/>
+            <when state="dead: ´" output="Ú"/>
+            <when state="dead: ¨" output="Ü"/>
+            <when state="dead: `" output="Ù"/>
+            <when state="dead: ¬" output="⇖"/>
             <when state="dead: α" output="Ω"/>
-            <when state="dead: √" output="∖"/>
         </action>
         <action id="V">
             <when state="none" output="V"/>
@@ -1366,9 +1371,9 @@
         </action>
         <action id="W">
             <when state="none" output="W"/>
+            <when state="dead: ´" output="Ẃ"/>
             <when state="dead: ^" output="Ŵ"/>
             <when state="dead: ¨" output="Ẅ"/>
-            <when state="dead: ´" output="Ẃ"/>
             <when state="dead: α" output="Ψ"/>
         </action>
         <action id="X">
@@ -1379,89 +1384,93 @@
         </action>
         <action id="Y">
             <when state="none" output="Y"/>
-            <when state="dead: ^" output="Ŷ"/>
             <when state="dead: ~" output="Ỹ"/>
-            <when state="dead: ¨" output="Ÿ"/>
             <when state="dead: ¯" output="Ȳ"/>
+            <when state="dead: ^" output="Ŷ"/>
             <when state="dead: ´" output="Ý"/>
+            <when state="dead: ¨" output="Ÿ"/>
             <when state="dead: α" output="Υ"/>
         </action>
         <action id="Z">
             <when state="none" output="Z"/>
-            <when state="dead: ´" output="Ź"/>
             <when state="dead: ˇ" output="Ž"/>
             <when state="dead: ˚" output="Ż"/>
+            <when state="dead: ´" output="Ź"/>
             <when state="dead: α" output="Ζ"/>
             <when state="dead: √" output="ℤ"/>
         </action>
         <action id="[">
             <when state="none" output="["/>
-            <when state="dead: α" output="⁽"/>
+            <when state="dead: √" output="⊆"/>
         </action>
         <action id="]">
             <when state="none" output="]"/>
-            <when state="dead: α" output="⁾"/>
+            <when state="dead: √" output="⊇"/>
         </action>
         <action id="^">
             <when state="none" output="^"/>
-            <when state="dead: α" output="₆"/>
-            <when state="dead: √" output="℘"/>
+            <when state="dead: ^" output="^"/>
+            <when state="dead: √" output="≙"/>
         </action>
         <action id="_">
             <when state="none" output="_"/>
         </action>
         <action id="`">
             <when state="none" next="dead: `"/>
+            <when state="dead: `" output="`"/>
         </action>
         <action id="a">
             <when state="none" output="a"/>
             <when state="dead: ^" output="â"/>
-            <when state="dead: `" output="à"/>
-            <when state="dead: ~" output="ã"/>
-            <when state="dead: ¨" output="ä"/>
-            <when state="dead: ¯" output="ā"/>
-            <when state="dead: ´" output="á"/>
             <when state="dead: ˇ" output="ǎ"/>
             <when state="dead: ˚" output="å"/>
+            <when state="dead: ¯" output="ā"/>
+            <when state="dead: ´" output="á"/>
+            <when state="dead: ¨" output="ä"/>
+            <when state="dead: `" output="à"/>
+            <when state="dead: ~" output="ã"/>
             <when state="dead: α" output="α"/>
+            <when state="dead: √" output="∀"/>
         </action>
         <action id="b">
             <when state="none" output="b"/>
             <when state="dead: ¯" output="ƀ"/>
             <when state="dead: ´" output="ɓ"/>
             <when state="dead: α" output="β"/>
-            <when state="dead: √" output="⊆"/>
+            <when state="dead: √" output="∵"/>
         </action>
         <action id="c">
             <when state="none" output="c"/>
             <when state="dead: ^" output="ĉ"/>
-            <when state="dead: ¬" output="©"/>
-            <when state="dead: ´" output="ć"/>
             <when state="dead: ˇ" output="č"/>
             <when state="dead: ˚" output="ċ"/>
+            <when state="dead: ´" output="ć"/>
+            <when state="dead: `" output="ç"/>
+            <when state="dead: ¬" output="©"/>
             <when state="dead: α" output="χ"/>
-            <when state="dead: √" output="∝"/>
         </action>
         <action id="d">
             <when state="none" output="d"/>
-            <when state="dead: ¯" output="đ"/>
             <when state="dead: ˇ" output="ď"/>
+            <when state="dead: ¯" output="đ"/>
             <when state="dead: α" output="δ"/>
-            <when state="dead: √" output="Δ"/>
+            <when state="dead: √" output="∂"/>
         </action>
         <action id="dead: ©">
             <when state="none" next="dead: ¬"/>
+            <when state="dead: ¬" output="¬"/>
         </action>
         <action id="e">
             <when state="none" output="e"/>
+            <when state="dead: ˚" output="ė"/>
             <when state="dead: ^" output="ê"/>
-            <when state="dead: `" output="è"/>
-            <when state="dead: ¨" output="ë"/>
+            <when state="dead: ˇ" output="ě"/>
             <when state="dead: ¯" output="ē"/>
             <when state="dead: ´" output="é"/>
-            <when state="dead: ˇ" output="ě"/>
-            <when state="dead: ˚" output="ė"/>
+            <when state="dead: ¨" output="ë"/>
+            <when state="dead: `" output="è"/>
             <when state="dead: α" output="ε"/>
+            <when state="dead: √" output="∈"/>
         </action>
         <action id="f">
             <when state="none" output="f"/>
@@ -1475,144 +1484,152 @@
             <when state="dead: ´" output="ǵ"/>
             <when state="dead: ˇ" output="ǧ"/>
             <when state="dead: ˚" output="ġ"/>
+            <when state="dead: `" output="ģ"/>
             <when state="dead: α" output="γ"/>
-            <when state="dead: √" output="⊂"/>
         </action>
         <action id="h">
             <when state="none" output="h"/>
             <when state="dead: ^" output="ĥ"/>
+            <when state="dead: ˇ" output="ȟ"/>
+            <when state="dead: ¯" output="ħ"/>
             <when state="dead: ¨" output="ḧ"/>
             <when state="dead: ¬" output="←"/>
-            <when state="dead: ¯" output="ħ"/>
-            <when state="dead: ˇ" output="ȟ"/>
             <when state="dead: α" output="θ"/>
-            <when state="dead: √" output="⊄"/>
+            <when state="dead: √" output="ℏ"/>
         </action>
         <action id="i">
             <when state="none" output="i"/>
-            <when state="dead: ^" output="î"/>
-            <when state="dead: `" output="ì"/>
             <when state="dead: ~" output="ĩ"/>
-            <when state="dead: ¨" output="ï"/>
-            <when state="dead: ¬" output="↗"/>
+            <when state="dead: ^" output="î"/>
+            <when state="dead: ˇ" output="ǐ"/>
+            <when state="dead: ˚" output="ı"/>
             <when state="dead: ¯" output="ī"/>
             <when state="dead: ´" output="í"/>
-            <when state="dead: ˇ" output="ǐ"/>
+            <when state="dead: ¨" output="ï"/>
+            <when state="dead: `" output="ì"/>
+            <when state="dead: ¬" output="↗"/>
             <when state="dead: α" output="η"/>
             <when state="dead: √" output="∞"/>
         </action>
         <action id="j">
             <when state="none" output="j"/>
             <when state="dead: ^" output="ĵ"/>
-            <when state="dead: ¬" output="↓"/>
             <when state="dead: ˇ" output="ǰ"/>
+            <when state="dead: ¬" output="↓"/>
             <when state="dead: α" output="ι"/>
         </action>
         <action id="k">
             <when state="none" output="k"/>
-            <when state="dead: ¬" output="↑"/>
             <when state="dead: ´" output="ḱ"/>
             <when state="dead: ˇ" output="ǩ"/>
+            <when state="dead: `" output="ķ"/>
+            <when state="dead: ¬" output="↑"/>
             <when state="dead: α" output="κ"/>
-            <when state="dead: √" output="∋"/>
         </action>
         <action id="l">
             <when state="none" output="l"/>
-            <when state="dead: ¬" output="→"/>
+            <when state="dead: ˇ" output="ľ"/>
             <when state="dead: ¯" output="ḻ"/>
             <when state="dead: ´" output="ł"/>
-            <when state="dead: ˇ" output="ľ"/>
+            <when state="dead: `" output="ļ"/>
+            <when state="dead: ¬" output="→"/>
             <when state="dead: α" output="λ"/>
             <when state="dead: √" output="∥"/>
         </action>
         <action id="m">
             <when state="none" output="m"/>
-            <when state="dead: ¬" output="↘"/>
             <when state="dead: ´" output="ḿ"/>
+            <when state="dead: ¬" output="↘"/>
             <when state="dead: α" output="μ"/>
-            <when state="dead: √" output="∈"/>
+            <when state="dead: √" output="∏"/>
         </action>
         <action id="n">
             <when state="none" output="n"/>
+            <when state="dead: ˇ" output="ň"/>
+            <when state="dead: ´" output="ń"/>
+            <when state="dead: `" output="ņ"/>
             <when state="dead: ~" output="ñ"/>
             <when state="dead: ¬" output="↙"/>
-            <when state="dead: ´" output="ń"/>
-            <when state="dead: ˇ" output="ň"/>
             <when state="dead: α" output="ν"/>
-            <when state="dead: √" output="ⁿ"/>
+            <when state="dead: √" output="∩"/>
         </action>
         <action id="o">
             <when state="none" output="o"/>
             <when state="dead: ^" output="ô"/>
-            <when state="dead: `" output="ò"/>
-            <when state="dead: ~" output="õ"/>
-            <when state="dead: ¨" output="ö"/>
+            <when state="dead: ˇ" output="ǒ"/>
             <when state="dead: ¯" output="ō"/>
             <when state="dead: ´" output="ó"/>
-            <when state="dead: ˇ" output="ǒ"/>
+            <when state="dead: ¨" output="ö"/>
+            <when state="dead: `" output="ò"/>
+            <when state="dead: ~" output="õ"/>
             <when state="dead: α" output="ο"/>
-            <when state="dead: √" output="∘"/>
+            <when state="dead: √" output="⋅"/>
         </action>
         <action id="p">
             <when state="none" output="p"/>
-            <when state="dead: ¬" output="℗"/>
             <when state="dead: ´" output="ṕ"/>
+            <when state="dead: ¬" output="℗"/>
             <when state="dead: α" output="π"/>
-            <when state="dead: √" output="∂"/>
+            <when state="dead: √" output="∝"/>
         </action>
         <action id="q">
             <when state="none" output="q"/>
             <when state="dead: α" output="ω"/>
+            <when state="dead: √" output="∎"/>
         </action>
         <action id="r">
             <when state="none" output="r"/>
-            <when state="dead: ¬" output="®"/>
-            <when state="dead: ´" output="ŕ"/>
             <when state="dead: ˇ" output="ř"/>
+            <when state="dead: ´" output="ŕ"/>
+            <when state="dead: ¬" output="®"/>
             <when state="dead: α" output="ρ"/>
             <when state="dead: √" output="√"/>
         </action>
         <action id="s">
             <when state="none" output="s"/>
             <when state="dead: ^" output="ŝ"/>
-            <when state="dead: ¬" output="§"/>
-            <when state="dead: ´" output="ś"/>
             <when state="dead: ˇ" output="š"/>
+            <when state="dead: ´" output="ś"/>
+            <when state="dead: `" output="ș"/>
+            <when state="dead: ¬" output="§"/>
             <when state="dead: α" output="σ"/>
-            <when state="dead: √" output="∩"/>
+            <when state="dead: √" output="∑"/>
         </action>
         <action id="space">
             <when state="none" output=" "/>
-            <when state="dead: ^" output="^"/>
-            <when state="dead: `" output="`"/>
-            <when state="dead: ~" output="~"/>
-            <when state="dead: ¨" output="¨"/>
-            <when state="dead: ¬" output="©"/>
+            <when state="dead: ^" output="ⁿ"/>
+            <when state="dead: ˇ" output="ₙ"/>
+            <when state="dead: ˚" output="˚"/>
             <when state="dead: ¯" output="¯"/>
             <when state="dead: ´" output="´"/>
-            <when state="dead: ˇ" output="ˇ"/>
-            <when state="dead: ˚" output="˚"/>
-            <when state="dead: √" output="√"/>
+            <when state="dead: ¨" output="¨"/>
+            <when state="dead: `" output="`"/>
+            <when state="dead: ~" output="~"/>
+            <when state="dead: ¬" output="¬"/>
+            <when state="dead: α" output="μ"/>
+            <when state="dead: √" output="&#x2007;"/>
         </action>
         <action id="t">
             <when state="none" output="t"/>
-            <when state="dead: ¨" output="ẗ"/>
-            <when state="dead: ¬" output="™"/>
-            <when state="dead: ¯" output="ŧ"/>
             <when state="dead: ˇ" output="ť"/>
+            <when state="dead: ¯" output="ŧ"/>
+            <when state="dead: ¨" output="ẗ"/>
+            <when state="dead: `" output="ț"/>
+            <when state="dead: ¬" output="™"/>
             <when state="dead: α" output="τ"/>
+            <when state="dead: √" output="∴"/>
         </action>
         <action id="u">
             <when state="none" output="u"/>
-            <when state="dead: ^" output="û"/>
-            <when state="dead: `" output="ù"/>
             <when state="dead: ~" output="ũ"/>
-            <when state="dead: ¨" output="ü"/>
-            <when state="dead: ¬" output="↖"/>
-            <when state="dead: ¯" output="ū"/>
-            <when state="dead: ´" output="ú"/>
+            <when state="dead: ^" output="û"/>
             <when state="dead: ˇ" output="ǔ"/>
             <when state="dead: ˚" output="ů"/>
+            <when state="dead: ¯" output="ū"/>
+            <when state="dead: ´" output="ú"/>
+            <when state="dead: ¨" output="ü"/>
+            <when state="dead: `" output="ù"/>
+            <when state="dead: ¬" output="↖"/>
             <when state="dead: α" output="ω"/>
             <when state="dead: √" output="∪"/>
         </action>
@@ -1622,38 +1639,38 @@
         </action>
         <action id="w">
             <when state="none" output="w"/>
-            <when state="dead: ^" output="ŵ"/>
-            <when state="dead: ¨" output="ẅ"/>
             <when state="dead: ´" output="ẃ"/>
             <when state="dead: ˚" output="ẘ"/>
+            <when state="dead: ^" output="ŵ"/>
+            <when state="dead: ¨" output="ẅ"/>
             <when state="dead: α" output="ψ"/>
         </action>
         <action id="x">
             <when state="none" output="x"/>
             <when state="dead: ¨" output="ẍ"/>
             <when state="dead: α" output="ξ"/>
+            <when state="dead: √" output="∃"/>
         </action>
         <action id="y">
             <when state="none" output="y"/>
-            <when state="dead: ^" output="ŷ"/>
             <when state="dead: ~" output="ỹ"/>
-            <when state="dead: ¨" output="ÿ"/>
             <when state="dead: ¯" output="ȳ"/>
-            <when state="dead: ´" output="ý"/>
             <when state="dead: ˚" output="ẙ"/>
+            <when state="dead: ^" output="ŷ"/>
+            <when state="dead: ´" output="ý"/>
+            <when state="dead: ¨" output="ÿ"/>
             <when state="dead: α" output="υ"/>
         </action>
         <action id="z">
             <when state="none" output="z"/>
-            <when state="dead: ´" output="ź"/>
             <when state="dead: ˇ" output="ž"/>
             <when state="dead: ˚" output="ż"/>
+            <when state="dead: ´" output="ź"/>
             <when state="dead: α" output="ζ"/>
             <when state="dead: √" output="↯"/>
         </action>
         <action id="{">
             <when state="none" output="{"/>
-            <when state="dead: α" output="₍"/>
         </action>
         <action id="|">
             <when state="none" output="|"/>
@@ -1661,35 +1678,42 @@
         </action>
         <action id="}">
             <when state="none" output="}"/>
-            <when state="dead: α" output="₎"/>
         </action>
         <action id="~">
             <when state="none" output="~"/>
+            <when state="dead: ~" output="~"/>
             <when state="dead: √" output="≈"/>
         </action>
         <action id="~ option">
             <when state="none" next="dead: ~"/>
+            <when state="dead: ~" output="~"/>
         </action>
         <action id="¨">
             <when state="none" next="dead: ¨"/>
+            <when state="dead: ¨" output="¨"/>
         </action>
         <action id="©">
             <when state="none" next="dead: ¬"/>
+            <when state="dead: ¬" output="¬"/>
         </action>
         <action id="© 1">
             <when state="none" output="✓"/>
         </action>
         <action id="¬">
             <when state="none" next="dead: ¬"/>
+            <when state="dead: ¬" output="¬"/>
         </action>
         <action id="¯">
             <when state="none" next="dead: ¯"/>
+            <when state="dead: ¯" output="¯"/>
         </action>
         <action id="´">
             <when state="none" next="dead: ´"/>
+            <when state="dead: ´" output="´"/>
         </action>
         <action id="Ä">
             <when state="none" output="Ä"/>
+            <when state="dead: ˚" output="Ă"/>
             <when state="dead: `" output="Ą"/>
         </action>
         <action id="Æ">
@@ -1703,23 +1727,28 @@
         </action>
         <action id="Ï">
             <when state="none" output="Ï"/>
+            <when state="dead: ´" output="İ"/>
             <when state="dead: `" output="Į"/>
         </action>
         <action id="Ö">
             <when state="none" output="Ö"/>
+            <when state="dead: ´" output="Ő"/>
             <when state="dead: `" output="Ǫ"/>
         </action>
         <action id="Ø">
             <when state="none" output="Ø"/>
             <when state="dead: ´" output="Ǿ"/>
+            <when state="dead: √" output="∅"/>
         </action>
         <action id="Ü">
             <when state="none" output="Ü"/>
-            <when state="dead: `" output="Ų"/>
             <when state="dead: ˇ" output="Ǚ"/>
+            <when state="dead: ´" output="Ű"/>
+            <when state="dead: `" output="Ų"/>
         </action>
         <action id="ä">
             <when state="none" output="ä"/>
+            <when state="dead: ˚" output="ă"/>
             <when state="dead: `" output="ą"/>
         </action>
         <action id="æ">
@@ -1733,32 +1762,79 @@
         </action>
         <action id="ï">
             <when state="none" output="ï"/>
+            <when state="dead: ´" output="ı"/>
             <when state="dead: `" output="į"/>
         </action>
         <action id="ö">
             <when state="none" output="ö"/>
+            <when state="dead: ´" output="ő"/>
             <when state="dead: `" output="ǫ"/>
         </action>
         <action id="ø">
             <when state="none" output="ø"/>
             <when state="dead: ´" output="ǿ"/>
+            <when state="dead: √" output="∅"/>
         </action>
         <action id="ü">
             <when state="none" output="ü"/>
-            <when state="dead: `" output="ų"/>
             <when state="dead: ˇ" output="ǚ"/>
+            <when state="dead: ´" output="ű"/>
+            <when state="dead: `" output="ų"/>
         </action>
         <action id="ˇ">
             <when state="none" next="dead: ˇ"/>
+            <when state="dead: ˇ" output="ˇ"/>
         </action>
         <action id="˚">
             <when state="none" next="dead: ˚"/>
+            <when state="dead: ˚" output="˚"/>
         </action>
         <action id="Ω">
             <when state="none" next="dead: α"/>
+            <when state="dead: α" output="α"/>
         </action>
         <action id="√">
             <when state="none" next="dead: √"/>
+        </action>
+        <action id="/">
+            <when state="none" output="/"/>
+            <when state="dead: √" output="÷"/>
+        </action>
+        <action id="\">
+            <when state="none" output="\"/>
+            <when state="dead: √" output="∖"/>
+        </action>
+        <action id="`_">
+            <when state="none" output="`"/>
+            <when state="dead: `" output="`"/>
+        </action>
+        <action id="¦">
+            <when state="none" output="¦"/>
+            <when state="dead: √" output="∣"/>
+        </action>
+        <action id="É">
+            <when state="none" output="É"/>
+            <when state="dead: ´" output="Ğ"/>
+        </action>
+        <action id="ß">
+            <when state="none" output="ß"/>
+            <when state="dead: ´" output="ş"/>
+        </action>
+        <action id="é">
+            <when state="none" output="é"/>
+            <when state="dead: ´" output="ğ"/>
+        </action>
+        <action id="Đ">
+            <when state="none" output="Đ"/>
+            <when state="dead: ˇ" output="ǅ"/>
+        </action>
+        <action id="đ">
+            <when state="none" output="đ"/>
+            <when state="dead: ˇ" output="ǆ"/>
+        </action>
+        <action id="ẞ">
+            <when state="none" output="ẞ"/>
+            <when state="dead: ´" output="Ş"/>
         </action>
     </actions>
     <terminators>
@@ -1772,6 +1848,6 @@
         <when state="dead: ˇ" output="ˇ"/>
         <when state="dead: ˚" output="˚"/>
         <when state="dead: α" output="α"/>
-        <when state="dead: √" output=" "/>
+        <when state="dead: √" output="="/>
     </terminators>
 </keyboard>

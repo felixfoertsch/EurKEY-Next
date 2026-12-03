@@ -1,20 +1,26 @@
-# EurKEY-macOS
-macOS keyboard layout bundle: EurKEY Next (main, actively developed), v1.2, v1.3, v1.4. v1.3 is the validation baseline (`spec/eurkey-v1.3-reference.json`). Draft release notes: `docs/changelog-draft.md`.
+# EurKEY Next
+macOS keyboard layout bundle: EurKEY Next (main, actively developed), v1.2, v1.3, v1.4. Draft release notes: `docs/changelog-draft.md`.
+
+## Structure
+- `macOS/`: everything macOS-only (`src`, `scripts`, `spec` JSON, `icon`); builds go to `macOS/build`.
+- Shared at the root: `fonts/`, `spec/` (official layout PDFs), `docs/`, `eurkey-macos.eu/`, `.github/`.
 
 ## Commands
-- `scripts/validate-layouts.sh` validates layouts against the v1.3 reference (`scripts/validate_layouts.py`).
-- `scripts/build-bundle.sh`, `scripts/build-dmg.sh`, `scripts/build-icons.sh`, `scripts/build-pdf.sh` build artifacts. `scripts/generate_layout_pdf.py` needs `fpdf2`.
-- Layout sources: `src/keylayouts/EurKEY {Next,v1.2,v1.3,v1.4}.keylayout`. Parser: `scripts/parse_keylayout.py`.
+- `macOS/scripts/validate-layouts.sh` validates the layouts in `macOS/src/` against the committed specs (`macOS/scripts/validate_layouts.py`). After an intentional layout change, run `macOS/scripts/generate-specs.sh` and review the spec diff.
+- `macOS/scripts/build-bundle.sh`, `macOS/scripts/build-dmg.sh`, `macOS/scripts/build-icons.sh`, `macOS/scripts/build-pdf.sh` build artifacts. `macOS/scripts/generate_layout_pdf.py` needs `fpdf2`.
+- Layout sources: `macOS/src/keylayouts/EurKEY {Next,v1.2,v1.3,v1.4}.keylayout`. Parser: `macOS/scripts/parse_keylayout.py`.
 
 ## Project rules
+- deploy: staged. Private first, then public: the private forge (remote `gitea`) is staging. Pushes to its `main` run `.gitea/workflows/edge.yml`, which publishes an edge release; the maintainer's own macOS machines install that. Push to GitHub (`origin`) only after it works there and Felix approves: pushes to `main` on GitHub that touch the website or layouts deploy eurkey-macos.eu directly. Everything committed becomes public later, so keep private host names out of this repository.
 - `.keylayout` files declare XML 1.1 with control character references. Python's ElementTree needs preprocessing: downgrade to XML 1.0, replace `&#x000X;` references (see `parse_keylayout.py`).
 - Dead key state names differ per version (v1.3 `dead: α`, v1.4 numeric, EurKEY Next key combos like `⌥m`). Match dead keys by terminator character, not state name.
 - Action IDs differ per version (v1.3 `a`, `A`; v1.4 `a61`). Compare compositions by output values, not action IDs.
 - `<layout>` elements cover only specific code ranges. The base keyMapSet holds all key codes; the first-seen mapSet loads all keys, later entries override only within their range.
 - macOS swaps keycodes 10 and 50 on ISO keyboards: 10 is left of `1`, 50 is between Shift and Z. Keycode 10 does not exist on ANSI.
-- Greek dead key terminator is α, not Ω, matching the official spec. Caps Lock = Shift in every version.
-- EurKEY Next is skipped in validation. It provides § and ± via the ⌥\ dead key for ANSI compatibility.
-- Known intentional differences from v1.3:
-	- v1.2: no ⌥\ dead key (© dead key on ⌥-); § on ⌥⇧S instead of ẞ; № on ⌥⇧- instead of ✗.
-	- v1.4: swapped super/subscript numbers in the α dead key; extra ¬ composition in the negation dead key (Ukelele artifact).
-- `gh` needs `GH_REPO=felixfoertsch/EurKEY-macOS` because the `upstream` remote conflicts.
+- Greek dead key terminator is α, not Ω, matching the official layout. Caps Lock = Shift in every version.
+- Each version is validated against its own committed spec. EurKEY Next provides § and ± via the ⌥\ dead key for ANSI compatibility.
+- v1.3 is labelled "v1.3 rc1" wherever users see it; the layout name, file names and input source ID stay "EurKEY v1.3", so existing installations keep their selected layout. It follows the official EurKEY 1.3 rc1 Windows package (2026-09-05), with two exceptions: letters that only the macOS port had are kept, and the rc1 characters for the extra ISO key are left out. v1.2 and v1.4 stay frozen on earlier states; do not port v1.3 changes to them.
+- v1.2 has no ⌥\ dead key (© dead key on ⌥-). v1.4 has super/subscript numbers swapped in the α dead key compared with the 1.3 beta.
+- Icons are drawn for this project (GPLv3); `macOS/scripts/build-icons.sh` renders the v1.x badge from SVG; the EurKEY Next twelve-star icon comes from `macOS/icon/icon.afdesign`. Do not add icons under other licenses.
+- Commits in this repository are authored, committed and signed as Felix Förtsch <mail@felixfoertsch.de>, also when an agent writes them; the clone's local Git config sets that identity and signs with his SSH key.
+- Set `GH_REPO=felixfoertsch/EurKEY-Next` for `gh`: the repository is a fork, and `gh` may otherwise pick its parent.
