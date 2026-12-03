@@ -1,0 +1,3 @@
+[tools]
+# cross-compiles the Windows keyboard layout DLLs
+zig = "0.16.0"

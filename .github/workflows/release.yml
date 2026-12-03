@@ -32,6 +32,27 @@ jobs:
           name: EurKEY-Next-linux
           path: Linux/build/*.tar.gz
 
+      - name: install zig
+        run: |
+          set -euo pipefail
+          # the version comes from .mise.toml; a new version needs its checksum here
+          version="$(sed -n 's/^zig = "\(.*\)"$/\1/p' .mise.toml)"
+          test "$version" = 0.16.0
+          curl -fsSL --retry 3 -o /tmp/zig.tar.xz "https://ziglang.org/download/$version/zig-x86_64-linux-$version.tar.xz"
+          echo "70e49664a74374b48b51e6f3fdfbf437f6395d42509050588bd49abe52ba3d00  /tmp/zig.tar.xz" | sha256sum -c -
+          mkdir -p /opt/zig
+          tar -xJf /tmp/zig.tar.xz -C /opt/zig --strip-components=1
+          echo /opt/zig >> "$GITHUB_PATH"
+
+      - name: build Windows package
+        run: bash Windows/scripts/build.sh --version "${GITHUB_REF_NAME}"
+
+      - name: upload Windows package
+        uses: actions/upload-artifact@v4
+        with:
+          name: EurKEY-Next-windows
+          path: Windows/build/*.zip
+
   release:
     needs: linux
     runs-on: macos-latest
@@ -66,6 +87,12 @@ jobs:
           name: EurKEY-Next-linux
           path: Linux/build
 
+      - name: download Windows package
+        uses: actions/download-artifact@v4
+        with:
+          name: EurKEY-Next-windows
+          path: Windows/build
+
       - name: create GitHub release
         uses: softprops/action-gh-release@v2
         with:
@@ -73,6 +100,7 @@ jobs:
           files: |
             macOS/build/EurKEY-Next-${{ steps.version.outputs.version }}.dmg
             Linux/build/*.tar.gz
+            Windows/build/*.zip
           fail_on_unmatched_files: true
           body: |
             ## Installation on macOS
@@ -86,4 +114,8 @@ jobs:
             ## Installation on Linux
 
             Unpack the `tar.gz`, run `./install.sh` (on X11 `./install.sh --system`), and log out and back in.
+
+            ## Installation on Windows
+
+            Unpack the `zip`, run `install.ps1` in PowerShell as administrator, and add EurKEY Next under Language options.
           generate_release_notes: true

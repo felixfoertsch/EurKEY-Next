@@ -18,7 +18,7 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-PACKAGES = ("eurkey-next-macos.tar.gz", "eurkey-next-linux.tar.gz")
+PACKAGES = ("eurkey-next-macos.tar.gz", "eurkey-next-linux.tar.gz", "eurkey-next-windows.zip")
 TAG = re.compile(r"v\d{4}\.\d{2}\.\d{2}\.[1-9]\d*")
 
 

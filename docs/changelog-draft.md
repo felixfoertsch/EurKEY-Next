@@ -21,6 +21,10 @@ Content removed from the README, for the next release notes.
 - Adopt the official EurKEY 1.3 rc1: ≠ and ≈ on ⌥= and ⌥⇧=, reworked math dead key, superscripts on ⌥6 and subscripts on ⌥⇧6 instead of ⌥m, new Hungarian, Romanian, Turkish, and Latvian letters, a dead key pressed twice gives its character once.
 - Remove ⌥\ with C, P, R, S; ⌥\ Space gives ¬ instead of ©.
 
+#### Windows
+
+- Build all four layouts for Windows from the macOS sources, with an installer and a test that types every key through the Windows API in 64-bit and 32-bit programs.
+
 #### Website
 
 - Replace Hugo with lightweight static website.

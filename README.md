@@ -37,6 +37,10 @@ Then log out and back in (or restart), open **System Settings → Keyboard → I
 
 Download the `tar.gz` from the same page and follow [Linux/README.md](Linux/README.md).
 
+### Windows
+
+Download the `zip` from the same page and follow [Windows/README.md](Windows/README.md).
+
 ### Manual
 
 1. Clone this repo and run `bash macOS/scripts/build-bundle.sh`.
@@ -86,7 +90,7 @@ EurKEY Next works with both ISO and ANSI keyboards. It targets the physical Engl
 
 ## Development
 
-Each platform has its own folder: `macOS/` holds the layouts, icons, scripts, and specs. `Linux/` generates its package from the macOS layouts, see [Linux/README.md](Linux/README.md). Fonts, the official layout PDFs (`spec/`), docs, and the website are shared.
+Each platform has its own folder: `macOS/` holds the layouts, icons, scripts, and specs. `Linux/` and `Windows/` generate their packages from the macOS layouts, see [Linux/README.md](Linux/README.md) and [Windows/README.md](Windows/README.md). Fonts, the official layout PDFs (`spec/`), docs, and the website are shared.
 
 The repo includes build and validation scripts for maintainers — end users installing via Homebrew or DMG do **not** need to run them. They build the bundle, generate the DMG, and verify layouts against the committed specs.
 

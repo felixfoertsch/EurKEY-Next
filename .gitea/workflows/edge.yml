@@ -35,7 +35,7 @@ jobs:
             /etc/apt/sources.list /etc/apt/sources.list.d/*.sources 2> /dev/null || true
           apt_options=(-o Acquire::http::Timeout=15 -o Acquire::Retries=2)
           apt-get "${apt_options[@]}" update
-          apt-get "${apt_options[@]}" install -y --no-install-recommends libxkbcommon0 xkb-data x11-xkb-utils python3 \
+          apt-get "${apt_options[@]}" install -y --no-install-recommends libxkbcommon0 curl ca-certificates xz-utils xkb-data x11-xkb-utils python3 \
             xvfb xauth xdotool python3-tk python3-gi gir1.2-gtk-3.0 gir1.2-gtk-4.0 \
             python3-pyqt5 python3-pyqt6 libx11-data locales
           locale-gen en_US.UTF-8
@@ -58,6 +58,22 @@ jobs:
 
       - name: Build macOS bundle
         run: bash macOS/scripts/build-bundle.sh --version "$VERSION"
+
+      - name: Install zig
+        shell: bash
+        run: |
+          set -euo pipefail
+          # the version comes from .mise.toml; a new version needs its checksum here
+          version="$(sed -n 's/^zig = "\(.*\)"$/\1/p' .mise.toml)"
+          test "$version" = 0.16.0 && test "$(uname -m)" = x86_64
+          curl -fsSL --retry 3 -o /tmp/zig.tar.xz "https://ziglang.org/download/$version/zig-x86_64-linux-$version.tar.xz"
+          echo "70e49664a74374b48b51e6f3fdfbf437f6395d42509050588bd49abe52ba3d00  /tmp/zig.tar.xz" | sha256sum -c -
+          mkdir -p /opt/zig
+          tar -xJf /tmp/zig.tar.xz -C /opt/zig --strip-components=1
+          echo /opt/zig >> "$GITHUB_PATH"
+
+      - name: Build Windows package
+        run: bash Windows/scripts/build.sh --version "$VERSION"
 
       - name: Type every key through libxkbcommon
         run: python3 Linux/scripts/test_xkb.py Linux/build/EurKEY-Next-linux-*/
@@ -104,6 +120,7 @@ jobs:
           mkdir dist
           tar -czf dist/eurkey-next-macos.tar.gz -C macOS/build EurKEY-Next.bundle
           cp "Linux/build/EurKEY-Next-linux-$VERSION.tar.gz" dist/eurkey-next-linux.tar.gz
+          cp "Windows/build/EurKEY-Next-windows-$VERSION.zip" dist/eurkey-next-windows.zip
 
       - uses: https://github.com/ChristopherHX/gitea-upload-artifact@81f940d004763f986ba3582c007fd842dd5cb0d7
         with:
