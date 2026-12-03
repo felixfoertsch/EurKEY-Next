@@ -9,7 +9,31 @@ permissions:
   contents: write
 
 jobs:
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout
+        uses: actions/checkout@v4
+
+      - name: install libxkbcommon
+        run: sudo apt-get update && sudo apt-get install -y libxkbcommon0 xkb-data
+
+      - name: build Linux package
+        run: bash Linux/scripts/build.sh --version "${GITHUB_REF_NAME}"
+
+      - name: test Linux package
+        run: |
+          python3 Linux/scripts/test_xkb.py Linux/build/EurKEY-Next-linux-*/
+          bash Linux/scripts/test_install.sh Linux/build/EurKEY-Next-linux-*/
+
+      - name: upload Linux package
+        uses: actions/upload-artifact@v4
+        with:
+          name: EurKEY-Next-linux
+          path: Linux/build/*.tar.gz
+
   release:
+    needs: linux
     runs-on: macos-latest
     steps:
       - name: checkout
@@ -36,12 +60,19 @@ jobs:
       - name: create DMG
         run: bash macOS/scripts/build-dmg.sh --version "${{ steps.version.outputs.version }}"
 
+      - name: download Linux package
+        uses: actions/download-artifact@v4
+        with:
+          name: EurKEY-Next-linux
+          path: Linux/build
+
       - name: create GitHub release
         uses: softprops/action-gh-release@v2
         with:
           name: EurKEY Next ${{ steps.version.outputs.version }}
           files: |
             macOS/build/EurKEY-Next-${{ steps.version.outputs.version }}.dmg
+            Linux/build/*.tar.gz
           fail_on_unmatched_files: true
           body: |
             ## Installation on macOS
@@ -51,4 +82,8 @@ jobs:
             3. Drag `EurKEY-Next.bundle` to the `Install Here (Keyboard Layouts)` folder
             4. Log out and back in (or restart)
             5. System Settings → Keyboard → Input Sources → Add → Select EurKEY Next
+
+            ## Installation on Linux
+
+            Unpack the `tar.gz`, run `./install.sh` (on X11 `./install.sh --system`), and log out and back in.
           generate_release_notes: true

@@ -2,16 +2,18 @@
 macOS keyboard layout bundle: EurKEY Next (main, actively developed), v1.2, v1.3, v1.4. Draft release notes: `docs/changelog-draft.md`.
 
 ## Structure
-- `macOS/`: everything macOS-only (`src`, `scripts`, `spec` JSON, `icon`); builds go to `macOS/build`.
+- `macOS/`: everything macOS-only (`src`, `scripts`, `spec` JSON, `icon`); builds go to `macOS/build`. `Linux/`: generator, installer, and tests; it has no layout data of its own.
 - Shared at the root: `fonts/`, `spec/` (official layout PDFs), `docs/`, `eurkey-macos.eu/`, `.github/`.
 
 ## Commands
 - `macOS/scripts/validate-layouts.sh` validates the layouts in `macOS/src/` against the committed specs (`macOS/scripts/validate_layouts.py`). After an intentional layout change, run `macOS/scripts/generate-specs.sh` and review the spec diff.
 - `macOS/scripts/build-bundle.sh`, `macOS/scripts/build-dmg.sh`, `macOS/scripts/build-icons.sh`, `macOS/scripts/build-pdf.sh` build artifacts. `macOS/scripts/generate_layout_pdf.py` needs `fpdf2`.
 - Layout sources: `macOS/src/keylayouts/EurKEY {Next,v1.2,v1.3,v1.4}.keylayout`. Parser: `macOS/scripts/parse_keylayout.py`.
+- `Linux/scripts/build.sh` builds the Linux package from `macOS/src/keylayouts`. `Linux/scripts/test_xkb.py` types every key and composition through libxkbcommon, `Linux/scripts/test_install.sh` tests the installer.
 
 ## Project rules
-- deploy: staged. Private first, then public: the private forge (remote `gitea`) is staging. Pushes to its `main` run `.gitea/workflows/edge.yml`, which publishes an edge release; the maintainer's own macOS machines install that. Push to GitHub (`origin`) only after it works there and Felix approves: pushes to `main` on GitHub that touch the website or layouts deploy eurkey-macos.eu directly. Everything committed becomes public later, so keep private host names out of this repository.
+- The `.keylayout` files are the only layout source. Never edit generated Linux files; change the layout or the generator. Linux dead keys use Hangul letter keysyms, separate per variant, because the same dead key composes differently per version. Private-use characters do not work: GTK ignores Compose keys above 16 bits. `Linux/scripts/test_toolkits.py` checks GTK, Qt, and Tk.
+- deploy: staged. Private first, then public: the private forge (remote `gitea`) is staging. Pushes to its `main` run `.gitea/workflows/edge.yml`, which publishes an edge release; the maintainer's own macOS and Linux machines install that. Push to GitHub (`origin`) only after it works there and Felix approves: pushes to `main` on GitHub that touch the website or layouts deploy eurkey-macos.eu directly. Everything committed becomes public later, so keep private host names out of this repository.
 - `.keylayout` files declare XML 1.1 with control character references. Python's ElementTree needs preprocessing: downgrade to XML 1.0, replace `&#x000X;` references (see `parse_keylayout.py`).
 - Dead key state names differ per version (v1.3 `dead: α`, v1.4 numeric, EurKEY Next key combos like `⌥m`). Match dead keys by terminator character, not state name.
 - Action IDs differ per version (v1.3 `a`, `A`; v1.4 `a61`). Compare compositions by output values, not action IDs.

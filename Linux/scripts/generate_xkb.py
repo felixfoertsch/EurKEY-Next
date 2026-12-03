@@ -1,0 +1,190 @@
+#!/usr/bin/env python3
+"""Generate the Linux layouts from the macOS .keylayout sources.
+
+Writes an XKB symbols file with one variant per EurKEY version, a Compose file
+with the dead key compositions, and an evdev.xml registry for layout pickers.
+
+XKB has no dead key states of its own, so every dead key emits a Hangul letter
+keysym that only starts sequences in the Compose file. Each variant has its own
+set: the same dead key composes differently per version, and the standard
+dead_* keysyms would change how the user's other layouts compose.
+
+Usage:
+	python3 Linux/scripts/generate_xkb.py <output directory>
+"""
+
+import sys
+from pathlib import Path
+from xml.sax.saxutils import escape
+
+PROJECT_DIR = Path(__file__).resolve().parent.parent.parent
+sys.path.insert(0, str(PROJECT_DIR / "macOS" / "scripts"))
+from parse_keylayout import parse_keylayout
+
+LAYOUT = "eurkey_next"
+
+# variant → (macOS layout name, description); the first one is the default
+VARIANTS = {
+	"next": ("EurKEY Next", "EurKEY Next"),
+	"v14": ("EurKEY v1.4", "EurKEY v1.4"),
+	"v13": ("EurKEY v1.3", "EurKEY v1.3 rc1"),
+	"v12": ("EurKEY v1.2", "EurKEY v1.2"),
+}
+
+# XKB key name → macOS key code
+KEYS = {
+	"TLDE": 50, "AE01": 18, "AE02": 19, "AE03": 20, "AE04": 21, "AE05": 23, "AE06": 22,
+	"AE07": 26, "AE08": 28, "AE09": 25, "AE10": 29, "AE11": 27, "AE12": 24,
+	"AD01": 12, "AD02": 13, "AD03": 14, "AD04": 15, "AD05": 17, "AD06": 16, "AD07": 32,
+	"AD08": 34, "AD09": 31, "AD10": 35, "AD11": 33, "AD12": 30,
+	"AC01": 0, "AC02": 1, "AC03": 2, "AC04": 3, "AC05": 5, "AC06": 4, "AC07": 38,
+	"AC08": 40, "AC09": 37, "AC10": 41, "AC11": 39, "BKSL": 42,
+	# PC keyboards have ` left of 1 and the extra ISO key next to left Shift
+	"LSGT": 10,
+	"AB01": 6, "AB02": 7, "AB03": 8, "AB04": 9, "AB05": 11, "AB06": 45, "AB07": 46,
+	"AB08": 43, "AB09": 47, "AB10": 44, "SPCE": 49,
+}
+
+# macOS modifier index per XKB level: base, Shift, AltGr, Shift+AltGr
+LEVELS = ("0", "1", "3", "4")
+
+# Keysyms for dead keys, 12 per variant. GTK only matches Compose sequences made
+# of 16-bit keysyms, which rules out private-use characters. No keyboard layout
+# in xkeyboard-config and no standard Compose file uses the Hangul letters.
+DEAD_KEY_KEYSYMS = [f"Hangul_{name}" for name in """
+	Kiyeog SsangKiyeog KiyeogSios Nieun NieunJieuj NieunHieuh Dikeud SsangDikeud
+	Rieul RieulKiyeog RieulMieum RieulPieub RieulSios RieulTieut RieulPhieuf
+	RieulHieuh Mieum Pieub SsangPieub PieubSios Sios SsangSios Ieung Jieuj
+	SsangJieuj Cieuc Khieuq Tieut Phieuf Hieuh A AE YA YAE EO E YEO YE O WA WAE OE
+	YO U WEO WE WI YU EU YI I
+""".split()]
+DEAD_KEYS_PER_VARIANT = 12
+
+# Characters with a named keysym outside Latin-1. GTK turns <Uxxxx> in Compose
+# files into the named keysym, so the layout has to emit the same one.
+NAMED_KEYSYMS = {
+	"đ": "dstroke", "Đ": "Dstroke", "œ": "oe", "Œ": "OE", "Ÿ": "Ydiaeresis", "€": "EuroSign",
+	"“": "leftdoublequotemark", "”": "rightdoublequotemark", "„": "doublelowquotemark",
+	"‘": "leftsinglequotemark", "’": "rightsinglequotemark", "‚": "singlelowquotemark",
+	"…": "ellipsis", "✓": "checkmark", "✗": "ballotcross", "≠": "notequal",
+}
+
+
+def keysym(char):
+	"""Return the keysym name for a character."""
+	if len(char) != 1 or ord(char) < 0x20 or ord(char) == 0x7F:
+		raise ValueError(f"no keysym for {char!r}")
+	return NAMED_KEYSYMS.get(char, f"U{ord(char):04X}")
+
+
+def load_variants():
+	"""Parse all layouts. Returns variant → (description, data, dead key state → keysym)."""
+	result = {}
+	for number, (variant, (name, description)) in enumerate(VARIANTS.items()):
+		data = parse_keylayout(str(PROJECT_DIR / "macOS" / "src" / "keylayouts" / f"{name}.keylayout"))
+		states = sorted(data["deadKeys"], key=lambda state: data["deadKeys"][state]["terminator"])
+		if len(states) > DEAD_KEYS_PER_VARIANT:
+			raise ValueError(f"{name}: more than {DEAD_KEYS_PER_VARIANT} dead keys")
+		triggers = {state: DEAD_KEY_KEYSYMS[DEAD_KEYS_PER_VARIANT * number + i] for i, state in enumerate(states)}
+		result[variant] = (description, data, triggers)
+	return result
+
+
+def key_levels(data, triggers, code):
+	"""Return the four keysyms of a key."""
+	levels = []
+	for index in LEVELS:
+		key = data["keyMaps"][index]["keys"].get(str(code), {})
+		if "deadKey" in key:
+			levels.append(triggers[key["deadKey"]])
+		elif key.get("output"):
+			levels.append(keysym(key["output"]))
+		else:
+			# NoSymbol would let the default layout show through
+			levels.append("VoidSymbol")
+	return levels
+
+
+def compositions(data, state):
+	"""Return typed character → composed text for a dead key."""
+	result = {}
+	for action_id, composed in data["deadKeys"][state]["compositions"].items():
+		base = data["actions"][action_id].get("none")
+		if base is None:
+			continue  # the dead key itself, see generate_compose
+		if composed.startswith("→") and len(composed) > 1:
+			raise ValueError(f"chained dead key not supported: {state!r} {base!r}")
+		result[base] = composed
+	return result
+
+
+def generate_symbols(variants):
+	lines = ["// Generated by Linux/scripts/generate_xkb.py from the macOS layouts. Do not edit.", ""]
+	for number, (variant, (description, data, triggers)) in enumerate(variants.items()):
+		if number == 0:
+			lines.append("default partial alphanumeric_keys")
+		else:
+			lines.append("partial alphanumeric_keys")
+		lines += [f'xkb_symbols "{variant}" {{', f'\tname[Group1] = "{description}";', '\tkey.type[Group1] = "FOUR_LEVEL";', ""]
+		for name, code in KEYS.items():
+			levels = ", ".join(key_levels(data, triggers, code))
+			lines.append(f"\tkey <{name}> {{ [ {levels} ] }};")
+		lines += ["", '\tinclude "level3(ralt_switch)"', "};", ""]
+	return "\n".join(lines)
+
+
+def quote(text):
+	return text.replace("\\", "\\\\").replace('"', '\\"')
+
+
+def generate_compose(variants):
+	lines = ["# Generated by Linux/scripts/generate_xkb.py from the macOS layouts. Do not edit."]
+	for description, data, triggers in variants.values():
+		for state, trigger in triggers.items():
+			terminator = data["deadKeys"][state]["terminator"]
+			lines += ["", f"# {description}: dead key {terminator}"]
+			for base, composed in compositions(data, state).items():
+				lines.append(f'<{trigger}> <{keysym(base)}> : "{quote(composed)}"')
+			lines.append(f'<{trigger}> <{trigger}> : "{quote(terminator)}"')
+	return "\n".join(lines) + "\n"
+
+
+def generate_registry(variants):
+	items = list(variants.items())
+	lines = [
+		'<?xml version="1.0" encoding="UTF-8"?>',
+		'<!DOCTYPE xkbConfigRegistry SYSTEM "xkb.dtd">',
+		'<xkbConfigRegistry version="1.1">',
+		"  <layoutList>",
+		"    <layout>",
+		"      <configItem>",
+		f"        <name>{LAYOUT}</name>",
+		"        <shortDescription>eu</shortDescription>",
+		f"        <description>{escape(items[0][1][0])}</description>",
+		"        <languageList><iso639Id>eng</iso639Id></languageList>",
+		"      </configItem>",
+		"      <variantList>",
+	]
+	for variant, (description, _, _) in items[1:]:
+		lines.append(f"        <variant><configItem><name>{variant}</name><description>{escape(description)}</description></configItem></variant>")
+	lines += ["      </variantList>", "    </layout>", "  </layoutList>", "</xkbConfigRegistry>", ""]
+	return "\n".join(lines)
+
+
+def main():
+	if len(sys.argv) != 2:
+		sys.exit(__doc__)
+	out = Path(sys.argv[1])
+	variants = load_variants()
+	for path, content in (
+		(out / "xkb" / "symbols" / LAYOUT, generate_symbols(variants)),
+		(out / "xkb" / "rules" / "evdev.xml", generate_registry(variants)),
+		(out / "Compose", generate_compose(variants)),
+	):
+		path.parent.mkdir(parents=True, exist_ok=True)
+		path.write_text(content, encoding="utf-8")
+		print(f"Written: {path}")
+
+
+if __name__ == "__main__":
+	main()

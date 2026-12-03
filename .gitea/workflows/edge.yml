@@ -26,7 +26,7 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Install build dependencies
+      - name: Install test dependencies
         shell: bash
         run: |
           set -euo pipefail
@@ -35,7 +35,11 @@ jobs:
             /etc/apt/sources.list /etc/apt/sources.list.d/*.sources 2> /dev/null || true
           apt_options=(-o Acquire::http::Timeout=15 -o Acquire::Retries=2)
           apt-get "${apt_options[@]}" update
-          apt-get "${apt_options[@]}" install -y --no-install-recommends python3
+          apt-get "${apt_options[@]}" install -y --no-install-recommends libxkbcommon0 xkb-data x11-xkb-utils python3 \
+            xvfb xauth xdotool python3-tk python3-gi gir1.2-gtk-3.0 gir1.2-gtk-4.0 \
+            python3-pyqt5 python3-pyqt6 libx11-data locales
+          locale-gen en_US.UTF-8
+          dpkg-query -W libxkbcommon0 xkb-data
 
       - name: Validate layouts
         run: python3 macOS/scripts/validate_layouts.py
@@ -49,8 +53,46 @@ jobs:
           printf 'tag=%s\n' "$tag" >> "$GITHUB_OUTPUT"
           printf 'VERSION=%s\n' "${tag#v}" >> "$GITHUB_ENV"
 
+      - name: Build Linux package
+        run: bash Linux/scripts/build.sh --version "$VERSION"
+
       - name: Build macOS bundle
         run: bash macOS/scripts/build-bundle.sh --version "$VERSION"
+
+      - name: Type every key through libxkbcommon
+        run: python3 Linux/scripts/test_xkb.py Linux/build/EurKEY-Next-linux-*/
+
+      - name: Compile every variant for X11
+        shell: bash
+        run: |
+          set -euo pipefail
+          package="$(echo Linux/build/EurKEY-Next-linux-*/)"
+          for variant in next v14 v13 v12; do
+            printf 'xkb_keymap { xkb_keycodes { include "evdev+aliases(qwerty)" }; xkb_types { include "complete" }; xkb_compat { include "complete" }; xkb_symbols { include "pc+eurkey_next(%s)+inet(evdev)" }; };' "$variant" > "/tmp/$variant.xkb"
+            xkbcomp -w0 -I"$package/xkb" "/tmp/$variant.xkb" "/tmp/$variant.xkm"
+            echo "PASS $variant"
+          done
+
+      - name: Type into GTK, Qt, and Tk windows
+        env:
+          LANG: en_US.UTF-8
+          GTK_IM_MODULE: gtk-im-context-simple
+          QT_IM_MODULE: compose
+          GDK_BACKEND: x11
+          QT_QPA_PLATFORM: xcb
+          GSK_RENDERER: cairo
+          EURKEY_ALLOW_ROOT: "1"
+        shell: bash
+        run: |
+          set -euo pipefail
+          HOME="$(mktemp -d)"
+          export HOME
+          package="$(echo Linux/build/EurKEY-Next-linux-*/)"
+          "$package/install.sh"
+          xvfb-run -a -s "-screen 0 1280x1024x24 -noreset" /usr/bin/python3 Linux/scripts/test_toolkits.py "$package"
+
+      - name: Install and uninstall
+        run: bash Linux/scripts/test_install.sh Linux/build/EurKEY-Next-linux-*/
 
       - name: Test the publisher
         run: python3 .gitea/test_publish_edge.py
@@ -61,6 +103,7 @@ jobs:
           set -euo pipefail
           mkdir dist
           tar -czf dist/eurkey-next-macos.tar.gz -C macOS/build EurKEY-Next.bundle
+          cp "Linux/build/EurKEY-Next-linux-$VERSION.tar.gz" dist/eurkey-next-linux.tar.gz
 
       - uses: https://github.com/ChristopherHX/gitea-upload-artifact@81f940d004763f986ba3582c007fd842dd5cb0d7
         with:

@@ -5,11 +5,13 @@ on:
     branches: [main]
     paths:
       - 'macOS/**'
+      - 'Linux/**'
       - 'fonts/**'
       - '.github/workflows/build.yml'
   pull_request:
     paths:
       - 'macOS/**'
+      - 'Linux/**'
       - 'fonts/**'
       - '.github/workflows/build.yml'
 
@@ -43,3 +45,25 @@ jobs:
           name: EurKEY-Next-DMG
           path: macOS/build/*.dmg
 
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout
+        uses: actions/checkout@v4
+
+      - name: install libxkbcommon
+        run: sudo apt-get update && sudo apt-get install -y libxkbcommon0 xkb-data
+
+      - name: build Linux package
+        run: bash Linux/scripts/build.sh --version "0.${{ github.run_number }}"
+
+      - name: test Linux package
+        run: |
+          python3 Linux/scripts/test_xkb.py Linux/build/EurKEY-Next-linux-*/
+          bash Linux/scripts/test_install.sh Linux/build/EurKEY-Next-linux-*/
+
+      - name: upload Linux package
+        uses: actions/upload-artifact@v4
+        with:
+          name: EurKEY-Next-linux
+          path: Linux/build/*.tar.gz
