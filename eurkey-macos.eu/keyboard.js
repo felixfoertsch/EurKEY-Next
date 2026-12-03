@@ -63,7 +63,7 @@ const DEAD_KEY_NAMES = {
 	"\u00af": "The Macrons", "\u02da": "The Rings & Dots",
 	"\u03b1": "The Greeks", "\u221a": "The Mathematicians",
 	"\u00ac": "The Navigators", "\u00a9": "The Navigators",
-	"\uD835\uDD44": "The Mathematicians",
+	"\uD835\uDD44": "The Mathematicians", "=": "The Mathematicians",
 };
 
 const cache = new Map();
@@ -269,45 +269,24 @@ function enterDeadKeyMode(deadState) {
 	}
 
 	for (const [keyCode, keyEl] of keyElements) {
-		const codeStr = String(keyCode);
-		const baseKey = currentData.keyMaps[MOD_BASE]?.keys[codeStr];
-		const shiftKey = currentData.keyMaps[MOD_SHIFT]?.keys[codeStr];
-		const baseChar = baseKey?.output || "";
-		const shiftChar = shiftKey?.output || "";
+		const spans = keyEl.querySelectorAll(".key-char");
+		let hasComposition = false;
 
-		const baseComposed = charMap[baseChar] || "";
-		const shiftComposed = charMap[shiftChar] || "";
+		LAYERS.forEach((layer, i) => {
+			const info = charForKey(currentData, layer.mod, keyCode);
+			const composed = info && !info.deadKey ? charMap[info.char] : "";
+			if (composed) hasComposition = true;
+			// the layer that triggers this dead key keeps showing its symbol
+			const isTrigger = info?.deadKey === deadState;
+			const char = isTrigger ? info.char : composed;
+			// truly empty, so dead key spans draw no underline
+			spans[i].textContent = char ? displayChar(char) : "";
+		});
 
-		const allDead = JSON.parse(keyEl.dataset.deadKeys || "[]");
-		if (allDead.includes(deadState)) {
-			keyEl.classList.add("key--dead-active");
-			// only show the span for the layer that owns this dead key
-			const spans = keyEl.querySelectorAll(".key-char");
-			const layerOrder = [MOD_SHIFT, MOD_OPTION_SHIFT, MOD_BASE, MOD_OPTION];
-			for (let i = 0; i < spans.length; i++) {
-				const info = charForKey(currentData, layerOrder[i], keyCode);
-				if (info?.deadKey === deadState) {
-					spans[i].style.visibility = "visible";
-				} else {
-					spans[i].style.visibility = "hidden";
-				}
-			}
-		} else {
-			const spans = keyEl.querySelectorAll(".key-char");
-			// order: shift, option-shift, base, option
-			if (spans[0]) spans[0].textContent = displayChar(shiftComposed);
-			if (spans[1]) spans[1].textContent = "";
-			if (spans[2]) spans[2].textContent = displayChar(baseComposed);
-			if (spans[3]) spans[3].textContent = "";
-
-			if (baseComposed || shiftComposed) {
-				keyEl.classList.add("key--has-composition");
-				keyEl.classList.remove("key--no-composition");
-			} else {
-				keyEl.classList.add("key--no-composition");
-				keyEl.classList.remove("key--has-composition");
-			}
-		}
+		const isActive = JSON.parse(keyEl.dataset.deadKeys || "[]").includes(deadState);
+		keyEl.classList.toggle("key--dead-active", isActive);
+		keyEl.classList.toggle("key--has-composition", hasComposition);
+		keyEl.classList.toggle("key--no-composition", !hasComposition && !isActive);
 	}
 }
 
@@ -391,7 +370,7 @@ document.addEventListener("keydown", (e) => {
 			const keyData = keyMap?.keys[String(macCode)];
 			if (keyData?.deadKey) {
 				e.preventDefault();
-				toggleDeadKeyMode(keyData.deadKey);
+				if (!e.repeat) toggleDeadKeyMode(keyData.deadKey);
 				return;
 			}
 		}
@@ -420,7 +399,7 @@ function updatePdfLink() {
 	const link = document.getElementById("pdf-download");
 	if (!link) return;
 	link.href = "pdf/eurkey-" + currentVersion + "-layout.pdf";
-	const label = currentVersion === "next" ? "EurKEY Next" : currentVersion;
+	const label = { next: "EurKEY Next", "v1.3": "v1.3 rc1" }[currentVersion] || currentVersion;
 	link.textContent = "Download " + label + " PDF";
 }
 
@@ -434,14 +413,18 @@ function initTabs() {
 			tabs.forEach(t => t.classList.remove("active"));
 			tab.classList.add("active");
 			currentVersion = version;
-			currentDeadKey = null;
+			exitDeadKeyMode();
 
 			updatePdfLink();
 
 			try {
-				currentData = await loadVersion(version);
-				renderKeyboard(currentData);
+				const data = await loadVersion(version);
+				// another tab was chosen while this one was loading
+				if (version !== currentVersion) return;
+				currentData = data;
+				renderKeyboard(data);
 			} catch (e) {
+				if (version !== currentVersion) return;
 				console.error("Failed to load layout:", e);
 				showError("Failed to load layout data.");
 			}
@@ -453,9 +436,12 @@ function initTabs() {
 
 initTabs();
 loadVersion(currentVersion).then(data => {
+	// a tab was chosen while the first layout was loading
+	if (currentVersion !== "next") return;
 	currentData = data;
 	renderKeyboard(data);
 }).catch(e => {
+	if (currentVersion !== "next") return;
 	console.error("Failed to load initial layout:", e);
 	showError("Failed to load layout data.");
 });

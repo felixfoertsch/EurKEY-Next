@@ -601,16 +601,17 @@ dfn#what-is-layout {
 	background: linear-gradient(to bottom, #fef9e7, #fef3cd 95%, #f5e6a8);
 }
 
-.keyboard--dead-mode .key--has-composition .key-char--option-shift,
-.keyboard--dead-mode .key--has-composition .key-char--option {
-	visibility: hidden;
-}
-
 .keyboard--dead-mode .key--has-composition .key-char--base {
 	font-size: 15px;
 	font-weight: 700;
 }
 
+.keyboard--dead-mode .key--has-composition .key-char--option {
+	font-size: 15px;
+	font-weight: 700;
+}
+
+.keyboard--dead-mode .key--has-composition .key-char--option-shift,
 .keyboard--dead-mode .key--has-composition .key-char--shift {
 	font-size: 12px;
 	font-weight: 700;
