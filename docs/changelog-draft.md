@@ -21,6 +21,10 @@ Content removed from the README, for the next release notes.
 - Adopt the official EurKEY 1.3 rc1: ≠ and ≈ on ⌥= and ⌥⇧=, reworked math dead key, superscripts on ⌥6 and subscripts on ⌥⇧6 instead of ⌥m, new Hungarian, Romanian, Turkish, and Latvian letters, a dead key pressed twice gives its character once.
 - Remove ⌥\ with C, P, R, S; ⌥\ Space gives ¬ instead of ©.
 
+#### Linux
+
+- Build all four layouts for Linux (XKB) from the macOS sources, with an installer and tests that type every key through libxkbcommon and into GTK, Qt, and Tk windows.
+
 #### Windows
 
 - Build all four layouts for Windows from the macOS sources, with an installer and a test that types every key through the Windows API in 64-bit and 32-bit programs.
@@ -28,6 +32,7 @@ Content removed from the README, for the next release notes.
 #### Website
 
 - Replace Hugo with lightweight static website.
+- Describe EurKEY Next for Linux and Windows, with installation steps for both; AltGr previews the Option layer in the keyboard viewer.
 - Add interactive keyboard viewer with modifier layer preview, dead key compositions.
 - Support multiple dead keys per key with click cycling (e.g., key 6: circumflex → háček → exit).
 - Add layout PDF downloads.

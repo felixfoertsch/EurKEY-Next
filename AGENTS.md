@@ -3,7 +3,7 @@ macOS keyboard layout bundle: EurKEY Next (main, actively developed), v1.2, v1.3
 
 ## Structure
 - `macOS/`: everything macOS-only (`src`, `scripts`, `spec` JSON, `icon`); builds go to `macOS/build`. `Linux/` and `Windows/`: generator, installer, and tests each; they have no layout data of their own.
-- Shared at the root: `fonts/`, `spec/` (official layout PDFs), `docs/`, `eurkey-macos.eu/`, `.github/`.
+- Shared at the root: `fonts/`, `spec/` (official layout PDFs), `docs/`, `eurkey-next.eu/`, `.github/`.
 
 ## Commands
 - `macOS/scripts/validate-layouts.sh` validates the layouts in `macOS/src/` against the committed specs (`macOS/scripts/validate_layouts.py`). After an intentional layout change, run `macOS/scripts/generate-specs.sh` and review the spec diff.
@@ -14,7 +14,7 @@ macOS keyboard layout bundle: EurKEY Next (main, actively developed), v1.2, v1.3
 
 ## Project rules
 - The `.keylayout` files are the only layout source. Never edit generated Linux or Windows files; change the layout or the generator. Linux dead keys use Hangul letter keysyms, separate per variant, because the same dead key composes differently per version. Private-use characters do not work: GTK ignores Compose keys above 16 bits. `Linux/scripts/test_toolkits.py` checks GTK, Qt, and Tk.
-- deploy: staged. Private first, then public: the private forge (remote `gitea`) is staging. Pushes to its `main` run `.gitea/workflows/edge.yml`, which publishes an edge release; the maintainer's own macOS and Linux machines install that. Push to GitHub (`origin`) only after it works there and Felix approves: pushes to `main` on GitHub that touch the website or layouts deploy eurkey-macos.eu directly. Everything committed becomes public later, so keep private host names out of this repository.
+- deploy: staged. Private first, then public: the private forge (remote `gitea`) is staging. Pushes to its `main` run `.gitea/workflows/edge.yml`, which publishes an edge release; the maintainer's own macOS and Linux machines install that. Push to GitHub (`origin`) only after it works there and Felix approves: pushes to `main` on GitHub that touch the website or layouts deploy eurkey-next.eu directly. Everything committed becomes public later, so keep private host names out of this repository.
 - `.keylayout` files declare XML 1.1 with control character references. Python's ElementTree needs preprocessing: downgrade to XML 1.0, replace `&#x000X;` references (see `parse_keylayout.py`).
 - Dead key state names differ per version (v1.3 `dead: α`, v1.4 numeric, EurKEY Next key combos like `⌥m`). Match dead keys by terminator character, not state name.
 - Action IDs differ per version (v1.3 `a`, `A`; v1.4 `a61`). Compare compositions by output values, not action IDs.

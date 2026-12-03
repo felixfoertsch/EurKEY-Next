@@ -5,7 +5,7 @@ on:
   push:
     branches: [main]
     paths:
-      - 'eurkey-macos.eu/**'
+      - 'eurkey-next.eu/**'
       - 'macOS/src/keylayouts/**'
       - 'fonts/**'
       - 'macOS/scripts/generate_layout_pdf.py'

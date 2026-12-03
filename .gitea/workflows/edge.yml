@@ -130,7 +130,7 @@ jobs:
           retention-days: 7
 
   site:
-    # Private preview of eurkey-macos.eu, built as GitHub Pages builds it. Host and key are in the
+    # Private preview of eurkey-next.eu, built as GitHub Pages builds it. Host and key are in the
     # account's Gitea Actions secret DEV_PAGES, so no private address is in this file.
     if: github.ref == 'refs/heads/main'
     runs-on: linux-builder
@@ -173,7 +173,7 @@ jobs:
           [[ -s ~/.ssh/dev-pages && -s ~/.ssh/known_hosts ]] || { echo "DEV_PAGES lacks the key or known_host" >&2; exit 1; }
           rsync -rlt --delete --delay-updates --chmod=D755,F644 \
             -e "ssh -i $HOME/.ssh/dev-pages -p $port -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$HOME/.ssh/known_hosts" \
-            /tmp/site/ "deploy@$host:eurkey-macos.eu/"
+            /tmp/site/ "deploy@$host:eurkey-next.eu/"
 
   publish:
     if: github.ref == 'refs/heads/main'

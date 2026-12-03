@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Builds eurkey-macos.eu into one folder: GitHub Pages publishes it, the private preview shows the same.
+# Builds eurkey-next.eu into one folder: GitHub Pages publishes it, the private preview shows the same.
 set -euo pipefail
 
 main() {
@@ -12,7 +12,7 @@ main() {
 	fi
 	python3 "$root/macOS/scripts/validate_layouts.py"
 	mkdir -p "$out"
-	cp -R "$root/eurkey-macos.eu/." "$out/"
+	cp -R "$root/eurkey-next.eu/." "$out/"
 	python3 "$root/macOS/scripts/generate_layout_pdf.py" -o "$out/pdf/"
 	mkdir -p "$out/data"
 	python3 "$root/macOS/scripts/parse_keylayout.py" "$root/macOS/src/keylayouts/EurKEY Next.keylayout" -o "$out/data/eurkey-next.json"

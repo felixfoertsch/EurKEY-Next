@@ -259,7 +259,9 @@ dfn#what-is-layout {
 	background: #e0e4ed;
 	border-radius: 8px;
 	padding: 3px;
-	max-width: 240px;
+	width: fit-content;
+	max-width: 100%;
+	flex-wrap: wrap;
 	margin: 0 auto 2.5rem;
 }
 
@@ -273,6 +275,12 @@ dfn#what-is-layout {
 	color: #5a6178;
 	cursor: pointer;
 	transition: all 0.15s;
+}
+
+@media (max-width: 480px) {
+	.install-tab {
+		padding: 0.4rem 0.7rem;
+	}
 }
 
 .install-tab:hover {
@@ -343,6 +351,40 @@ dfn#what-is-layout {
 	font-size: 1.75rem;
 	font-weight: 700;
 	margin-bottom: 0.5rem;
+}
+
+.hero-platforms-lede {
+	text-align: center;
+	font-size: 1.15rem;
+	color: #1a1a2e;
+	margin-bottom: 0.75rem;
+}
+
+.platforms {
+	display: flex;
+	justify-content: center;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	list-style: none;
+	padding: 0;
+	margin: 0 0 1.25rem;
+}
+
+.platform {
+	display: inline-block;
+	padding: 0.35rem 1rem;
+	border: 1.5px solid #003399;
+	border-radius: 999px;
+	color: #003399;
+	font-weight: 600;
+	font-size: 0.9rem;
+	text-decoration: none;
+}
+
+.platform:hover,
+.platform:focus-visible {
+	background: #003399;
+	color: #fff;
 }
 
 .section-sub {

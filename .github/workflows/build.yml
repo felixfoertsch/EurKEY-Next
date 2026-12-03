@@ -20,7 +20,7 @@ on:
       - '.github/workflows/build.yml'
 
 jobs:
-  build:
+  macos:
     runs-on: macos-latest
     steps:
       - name: checkout
@@ -46,7 +46,7 @@ jobs:
       - name: upload DMG
         uses: actions/upload-artifact@v4
         with:
-          name: EurKEY-Next-DMG
+          name: EurKEY-Next-macos
           path: macOS/build/*.dmg
 
   linux:
@@ -71,6 +71,12 @@ jobs:
         with:
           name: EurKEY-Next-linux
           path: Linux/build/*.tar.gz
+
+  windows:
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout
+        uses: actions/checkout@v4
 
       - name: install zig
         run: |

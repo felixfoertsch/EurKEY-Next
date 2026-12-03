@@ -358,11 +358,13 @@ function getActiveModIndex() {
 
 document.addEventListener("keydown", (e) => {
 	if (e.key === "Shift") activeModifiers.add("shift");
-	if (e.key === "Alt") activeModifiers.add("option");
+	// AltGr on Linux and Windows is the Option key of the layout
+	if (e.key === "Alt" || e.key === "AltGraph") activeModifiers.add("option");
 	updateActiveLayer();
 
 	// detect dead key trigger from physical keyboard
-	if (currentData && !e.metaKey && !e.ctrlKey) {
+	// Windows reports AltGr as Control + Alt
+	if (currentData && !e.metaKey && (!e.ctrlKey || e.getModifierState("AltGraph"))) {
 		const macCode = BROWSER_TO_MAC[e.keyCode];
 		if (macCode !== undefined) {
 			const modIdx = getActiveModIndex();
@@ -384,7 +386,7 @@ document.addEventListener("keydown", (e) => {
 
 document.addEventListener("keyup", (e) => {
 	if (e.key === "Shift") activeModifiers.delete("shift");
-	if (e.key === "Alt") activeModifiers.delete("option");
+	if (e.key === "Alt" || e.key === "AltGraph") activeModifiers.delete("option");
 	updateActiveLayer();
 });
 

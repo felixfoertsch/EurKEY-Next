@@ -5,8 +5,8 @@ build/
 *.dmg
 
 # Generated site assets
-eurkey-macos.eu/data/
-eurkey-macos.eu/pdf/
+eurkey-next.eu/data/
+eurkey-next.eu/pdf/
 
 # macOS
 .DS_Store
